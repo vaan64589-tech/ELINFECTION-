@@ -1037,6 +1037,43 @@
         input.focus();
       }, delay || 850);
     }
+    function formatReply(text){
+      var esc = (text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      var paras = esc.split(/\n\s*\n/);
+      var out = "";
+      for (var i = 0; i < paras.length; i++){
+        var p = paras[i].trim();
+        if (p) out += "<p>" + p.replace(/\n/g, "<br>") + "</p>";
+      }
+      return out || "<p></p>";
+    }
+    function askLive(q, prefix){
+      var bubble = addMsg("bot", '<span class="typing" aria-label="المساعد يكتب الآن"><i></i><i></i><i></i></span>');
+      function finish(html){
+        bubble.innerHTML = html;
+        scrollChat();
+        busy = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+      fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [{ role: "user", content: q }] })
+      }).then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      }).then(function(data){
+        var reply = data && typeof data.reply === "string" ? data.reply.trim() : "";
+        if (!reply) throw new Error("empty reply");
+        finish(prefix + formatReply(reply));
+      }).catch(function(){
+        finish(prefix + FALLBACK_HTML);
+      });
+    }
     function ask(text){
       var q = (text || "").trim();
       if (!q || busy) return;
@@ -1047,14 +1084,12 @@
       input.style.height = "auto";
       var urgent = isUrgent(q);
       var entry = findAnswer(q);
-      var html = "";
-      if (urgent) html += URGENT_HTML;
+      var prefix = urgent ? URGENT_HTML : "";
       if (entry){
-        html += '<span class="tag">' + entry.cat + "</span>" + entry.a;
+        botReply(prefix + '<span class="tag">' + entry.cat + "</span>" + entry.a, 700 + Math.random() * 500);
       } else {
-        html += FALLBACK_HTML;
+        askLive(q, prefix);
       }
-      botReply(html, 700 + Math.random() * 500);
     }
 
     form.addEventListener("submit", function(ev){

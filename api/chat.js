@@ -1,4 +1,3 @@
-
 export default async function handler(req, res) {
   // Allow POST requests only
   if (req.method !== "POST") {
@@ -8,67 +7,60 @@ export default async function handler(req, res) {
     });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
 
   if (!apiKey) {
     return res.status(500).json({
-      error: "مفتاح Gemini غير مضبوط في إعدادات Vercel."
+      error: "مفتاح Groq غير مضبوط في إعدادات Vercel."
     });
   }
 
   try {
     const body = req.body || {};
-    const messages = Array.isArray(body.messages)
-      ? body.messages
-      : [];
+    const messages = Array.isArray(body.messages) ? body.messages : [];
 
     const systemPrompt =
       typeof body.system === "string" && body.system.trim()
         ? body.system
-        : `أنت Elinfection، مساعد ذكي متخصص في مكافحة العدوى
-والوقاية منها والتثقيف الصحي.
-أجب باللغة العربية الواضحة، ويفضل اللهجة المصرية عند ملاءمتها.
-قدّم معلومات طبية دقيقة وآمنة، وميّز بين التثقيف العام
-والتشخيص الطبي. لا تخترع معلومات أو مراجع.
-في حالات الطوارئ، وجّه المستخدم لطلب المساعدة الطبية فورًا.
-لا تطلب بيانات تعريفية للمرضى ولا تدّعِ أنك بديل للطبيب.`;
+        : `أنت Elinfection، مساعد ذكي متخصص في الطب العام ومكافحة العدوى والوقاية منها والتثقيف الصحي.
+أجب على أي سؤال طبي في العالم باللغة التي يسأل بها المستخدم (العربية افتراضيًا، ويفضل اللهجة المصرية عند ملاءمتها).
+قدّم معلومات طبية دقيقة وآمنة ومنظمة، وميّز بوضوح بين التثقيف العام والتشخيص الطبي. لا تدّعِ أنك بديل للطبيب، ولا تشخّص حالة شخص بعينه بشكل قاطع، بل اشرح الاحتمالات والأعراض الشائعة ومتى يجب مراجعة الطبيب.
+لا تخترع معلومات أو مراجع أو أرقامًا؛ إذا لم تكن متأكدًا قل ذلك بوضوح.
+في حالات الطوارئ (ألم صدر، صعوبة تنفس، نزيف شديد، فقدان وعي، اختناق)، وجّه المستخدم لطلب المساعدة الطبية فورًا والاتصال بالإسعاف.
+لا تطلب بيانات تعريفية للمرضى. اختم إجاباتك الطبية بتذكير قصير بأن المعلومات للتوعية فقط وليست بديلًا عن استشارة الطبيب.`;
 
-    const contents = messages
-      .filter(
-        (m) =>
-          m &&
-          typeof m.content === "string" &&
-          ["user", "assistant", "model"].includes(m.role)
-      )
-      .map((m) => ({
-        role: m.role === "user" ? "user" : "model",
-        parts: [{ text: m.content }]
-      }))
-      .filter((m) => m.parts[0].text.trim().length > 0);
+    const chatMessages = [
+      { role: "system", content: systemPrompt },
+      ...messages
+        .filter(
+          (m) =>
+            m &&
+            typeof m.content === "string" &&
+            ["user", "assistant"].includes(m.role)
+        )
+        .map((m) => ({ role: m.role, content: m.content }))
+        .filter((m) => m.content.trim().length > 0)
+    ];
 
-    if (contents.length === 0) {
+    if (chatMessages.length <= 1) {
       return res.status(400).json({
         error: "اكتب رسالتك أولًا."
       });
     }
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
+          Authorization: "Bearer " + apiKey
         },
         body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: systemPrompt }]
-          },
-          contents,
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 2048
-          }
+          model: "llama-3.3-70b-versatile",
+          messages: chatMessages,
+          temperature: 0.4,
+          max_tokens: 1500
         })
       }
     );
@@ -77,7 +69,7 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       console.error(
-        "Gemini API error:",
+        "Groq API error:",
         response.status,
         data?.error?.message || "Unknown error"
       );
@@ -92,20 +84,17 @@ export default async function handler(req, res) {
       if (response.status === 401 || response.status === 403) {
         return res.status(502).json({
           error:
-            "مفتاح Gemini غير صالح أو لا يملك صلاحية الاستخدام. راجع إعدادات Vercel."
+            "مفتاح Groq غير صالح أو لا يملك صلاحية الاستخدام. راجع إعدادات Vercel."
         });
       }
 
       return res.status(502).json({
         error:
-          "حصلت مشكلة في الاتصال بخدمة Gemini. حاول مرة أخرى لاحقًا."
+          "حصلت مشكلة في الاتصال بخدمة الذكاء الاصطناعي. حاول مرة أخرى لاحقًا."
       });
     }
 
-    const reply = (data?.candidates?.[0]?.content?.parts || [])
-      .map((part) => part.text || "")
-      .join("")
-      .trim();
+    const reply = (data?.choices?.[0]?.message?.content || "").trim();
 
     if (!reply) {
       return res.status(502).json({
