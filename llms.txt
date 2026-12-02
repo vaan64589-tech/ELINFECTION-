@@ -1,0 +1,75 @@
+# Elinfection
+
+> Elinfection is an Arabic health-education website about infection control, infectious diseases, first aid and public health, written by Ziad Salem, Training Manager at the Health Sciences Foundation for Healthcare (Giza, Egypt). Articles are for general awareness and are not a substitute for medical advice. New articles are published daily from WHO, CDC and ECDC updates.
+
+## Main pages
+
+- [Elinfection — Home](https://elinfection.vercel.app/)
+- [About Ziad Salem](https://elinfection.vercel.app/#about)
+- [Sitemap](https://elinfection.vercel.app/sitemap.xml)
+
+## Books (free PDF downloads by Ziad Salem)
+
+- [Elinfection — Infection Control Guide for Health Practitioners (25 pages)](https://elinfection.vercel.app/books/elinfection-infection-control-guide.pdf)
+- [Elinfection — Common Infectious Diseases and Prevention (27 pages)](https://elinfection.vercel.app/books/elinfection-infectious-diseases-book.pdf)
+- [Elinfection — Family Health and Vaccinations (23 pages)](https://elinfection.vercel.app/books/elinfection-family-health-vaccines-book.pdf)
+- [Elinfection — First Aid in Pictures (28 pages)](https://elinfection.vercel.app/books/elinfection-first-aid-book.pdf)
+- [Elinfection — Catch the Microbe Before It Catches the Patient (book)](https://elinfection.vercel.app/books/amsk-microbe.pdf)
+
+## Courses (Health Sciences Foundation for Healthcare)
+
+- Infection control, first aid, therapeutic nutrition, laboratory analysis, injuries and rehabilitation, caring for older adults. Accredited by the Directorate of Social Solidarity, with US CME certificates. Contact via WhatsApp on the site.
+
+## Articles — infection control
+
+- [What is infection control and why does it matter?](https://elinfection.vercel.app/#article-def)
+- [The five moments of hand hygiene](https://elinfection.vercel.app/#article-hands)
+- [How the autoclave works and sterilisation indicators](https://elinfection.vercel.app/#article-autoclave)
+- [Standard precautions in infection control](https://elinfection.vercel.app/#article-standard)
+- [Types of isolation precautions (contact, droplet, airborne)](https://elinfection.vercel.app/#article-isolation)
+- [Correct order for donning and doffing PPE](https://elinfection.vercel.app/#article-ppe)
+- [Healthcare-associated infections and their types](https://elinfection.vercel.app/#article-hai)
+- [Antibiotic resistance and why it is dangerous](https://elinfection.vercel.app/#article-amr)
+- [Medical waste handling and segregation](https://elinfection.vercel.app/#article-waste)
+- [What to do after a contaminated needlestick](https://elinfection.vercel.app/#article-needle)
+- [Common disinfectants and their correct concentrations](https://elinfection.vercel.app/#article-disinfectants)
+
+## Articles — infectious diseases and latest updates
+
+- [Early 2026–2027 flu season: rising activity, peak expected December or early January](https://elinfection.vercel.app/#article-flu-season)
+- [Measles returns: the US loses elimination status after 26 years — over 6,000 cases in 2026](https://elinfection.vercel.app/#article-measles)
+- [Bundibugyo Ebola: latest WHO update — November 2026](https://elinfection.vercel.app/#article-ebola)
+- [How to protect yourself from flu and colds](https://elinfection.vercel.app/#article-flu)
+- [Ways to prevent COVID-19](https://elinfection.vercel.app/#article-covid)
+- [How hepatitis B and C spread and how to protect yourself](https://elinfection.vercel.app/#article-hepatitis)
+- [Tuberculosis (TB): how it spreads and how to protect ourselves](https://elinfection.vercel.app/#article-tb)
+- [How to protect yourself and your family from food poisoning](https://elinfection.vercel.app/#article-food)
+- [Why vaccinations matter and how they protect the community](https://elinfection.vercel.app/#article-vaccines)
+- [Diarrhoea and dehydration in children](https://elinfection.vercel.app/#article-diarrhea)
+- [When is fever dangerous and needs a doctor?](https://elinfection.vercel.app/#article-fever)
+
+## Articles — first aid and general health
+
+- [Signs of surgical wound infection](https://elinfection.vercel.app/#article-ssi)
+- [How to strengthen immunity against infection](https://elinfection.vercel.app/#article-immunity)
+- [Diabetes: symptoms and prevention](https://elinfection.vercel.app/#article-diabetes)
+- [Normal blood pressure and controlling high blood pressure](https://elinfection.vercel.app/#article-hypertension)
+- [Cholesterol: risks and how to lower it](https://elinfection.vercel.app/#article-cholesterol)
+- [Anaemia: symptoms and causes](https://elinfection.vercel.app/#article-anemia)
+- [Asthma and how to handle attacks](https://elinfection.vercel.app/#article-asthma)
+- [Stroke signs and how to act fast](https://elinfection.vercel.app/#article-stroke)
+- [First aid for burns](https://elinfection.vercel.app/#article-burns)
+- [What to do if someone chokes on a foreign object](https://elinfection.vercel.app/#article-choking)
+- [When is a headache dangerous and needs immediate examination?](https://elinfection.vercel.app/#article-headache)
+- [How to use painkillers safely (paracetamol and ibuprofen)](https://elinfection.vercel.app/#article-painkillers)
+- [Daily healthy nutrition basics](https://elinfection.vercel.app/#article-nutrition)
+- [Pregnancy follow-up tips and danger signs](https://elinfection.vercel.app/#article-pregnancy)
+- [Normal anxiety vs depression — when to seek help](https://elinfection.vercel.app/#article-mental)
+- [Lower back pain: how to deal with it and prevent it](https://elinfection.vercel.app/#article-backpain)
+- [How to care for your teeth and prevent cavities](https://elinfection.vercel.app/#article-dental)
+
+## Follow Elinfection
+
+- [Facebook](https://www.facebook.com/profile.php?id=61588289920527)
+- [TikTok — @elinfection](https://www.tiktok.com/@elinfection)
+- [WhatsApp channel](https://whatsapp.com/channel/0029VbCU1wn8vd1UIG4nFt29)
