@@ -1081,6 +1081,183 @@
         footer .social-links a{ transition:none; }
       }
 
+      /* ============================================================
+         إضافات: اختبارات الكتب والشهادات — الفيديوهات القصيرة —
+         البحث الذكي في الأسئلة — مجتمع واتساب — الملخص الإنجليزي
+         ============================================================ */
+      .quiz-open-btn{ margin-top:12px; width:100%; justify-content:center; }
+      .quiz-overlay{
+        position:fixed; inset:0; z-index:80; display:flex; align-items:flex-end; justify-content:center;
+        background:rgba(1,8,18,.78); padding:0;
+      }
+      .quiz-overlay[hidden]{ display:none !important; }
+      .quiz-sheet{
+        width:100%; max-width:640px; max-height:92vh; overflow-y:auto;
+        background:linear-gradient(180deg, var(--panel-2), var(--panel));
+        border:1px solid var(--line); border-radius:22px 22px 0 0; padding:24px 22px 30px;
+        box-shadow:0 -18px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(190,240,255,.15);
+      }
+      @media (min-width:640px){ .quiz-overlay{ align-items:center; padding:20px; } .quiz-sheet{ border-radius:22px; } }
+      .quiz-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:6px; }
+      .quiz-head h3{ margin:0; font-size:1.25rem; line-height:1.6; }
+      .quiz-close{
+        width:40px; height:40px; flex:0 0 40px; border-radius:12px; cursor:pointer;
+        background:rgba(10,37,66,.6); border:1px solid var(--line); color:var(--ink); font-size:1.05rem; font-family:inherit;
+      }
+      .quiz-progress{ height:9px; border-radius:99px; background:rgba(4,17,32,.6); border:1px solid var(--line-soft); overflow:hidden; margin:12px 0 18px; }
+      .quiz-progress i{ display:block; height:100%; width:0; background:linear-gradient(90deg, var(--cyan-deep), var(--teal)); transition:width .3s ease; }
+      .quiz-q{ font-size:1.12rem; font-weight:700; line-height:1.7; margin:0 0 14px; }
+      .quiz-opts{ display:flex; flex-direction:column; gap:10px; }
+      .quiz-opt{
+        text-align:start; padding:13px 16px; min-height:52px; border-radius:14px; cursor:pointer;
+        background:rgba(4,17,32,.45); border:1px solid var(--line); color:var(--ink);
+        font-family:inherit; font-size:1rem; font-weight:600; line-height:1.6;
+        box-shadow:inset 0 1px 0 rgba(190,240,255,.1), 0 3px 0 rgba(3,18,36,.5);
+      }
+      html[data-theme="light"] .quiz-opt{ background:rgba(255,255,255,.75); }
+      .quiz-opt:hover{ border-color:var(--cyan); }
+      .quiz-opt.is-right{ border-color:var(--teal); background:rgba(47,230,176,.13); }
+      .quiz-opt.is-wrong{ border-color:var(--danger); background:rgba(251,113,133,.12); }
+      .quiz-opt:disabled{ cursor:default; opacity:.92; }
+      .quiz-feedback{ margin:14px 0 0; font-weight:600; min-height:1.6em; }
+      .quiz-feedback.ok{ color:var(--teal); } .quiz-feedback.bad{ color:#fda4af; }
+      html[data-theme="light"] .quiz-feedback.bad{ color:#b91c1c; }
+      .quiz-next{ margin-top:14px; width:100%; justify-content:center; }
+      .quiz-score{ text-align:center; padding:10px 0 4px; }
+      .quiz-score .big{ font-family:"Archivo",sans-serif; font-size:2.6rem; font-weight:800; line-height:1.2; direction:ltr; }
+      .quiz-score p{ color:var(--muted); margin:6px 0 0; }
+      .cert-form{ display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+      .cert-form input{
+        flex:1; min-width:180px; padding:10px 15px; border-radius:999px; min-height:46px;
+        background:var(--bg-2); border:1px solid var(--line); color:var(--ink); font-family:inherit; font-size:.98rem;
+      }
+      html[data-theme="light"] .cert-form input{ background:#fff; }
+      .cert-form input:focus{ outline:2px solid var(--cyan); outline-offset:1px; }
+      .cert-preview{ margin-top:16px; }
+      .cert-preview canvas{ width:100%; height:auto; display:block; border-radius:14px; border:1px solid var(--line); box-shadow:0 18px 44px rgba(1,12,26,.5); }
+      .cert-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+      .cert-actions .btn{ flex:1; justify-content:center; min-width:150px; }
+      /* ===== الفيديوهات القصيرة ===== */
+      .video-layout{ display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:20px; align-items:start; }
+      .vplayer{
+        position:relative; aspect-ratio:9/16; max-height:600px; width:100%; margin:0 auto;
+        border-radius:22px; overflow:hidden; border:1px solid var(--line);
+        background:linear-gradient(165deg, #0a2542, #04101f 70%);
+        box-shadow:inset 0 1px 0 rgba(190,240,255,.18), 0 6px 0 rgba(3,18,36,.6), 0 30px 60px rgba(1,10,22,.55);
+      }
+      .vplayer-top{ position:absolute; top:0; inset-inline:0; z-index:5; padding:12px 14px 0; }
+      .vsegs{ display:flex; gap:5px; }
+      .vsegs i{ flex:1; height:4px; border-radius:99px; background:rgba(255,255,255,.28); overflow:hidden; position:relative; }
+      .vsegs i b{ position:absolute; inset:0; width:0; background:#fff; border-radius:99px; }
+      .vscene{ position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:64px 26px 96px; opacity:0; transform:scale(1.04); transition:opacity .45s ease, transform .45s ease; pointer-events:none; }
+      .vscene.on{ opacity:1; transform:scale(1); }
+      .vscene .vk{ align-self:flex-start; font-size:.8rem; font-weight:700; color:#04240f; background:var(--teal); border-radius:999px; padding:3px 13px; margin-bottom:16px; box-shadow:0 4px 14px rgba(47,230,176,.35); }
+      .vscene h3{ margin:0 0 12px; font-size:clamp(1.45rem, 6vw, 1.9rem); line-height:1.5; color:#fff; text-shadow:0 2px 0 rgba(3,22,42,.6), 0 10px 22px rgba(0,0,0,.5); }
+      .vscene p{ margin:0; color:#d7ecfa; font-size:clamp(1rem, 4.4vw, 1.12rem); line-height:1.85; font-weight:300; }
+      .vscene .vbig{ font-size:3.2rem; line-height:1; margin-bottom:18px; }
+      .vplayer-ui{
+        position:absolute; bottom:0; inset-inline:0; z-index:6; padding:14px;
+        display:flex; align-items:center; gap:10px; background:linear-gradient(180deg, transparent, rgba(2,10,20,.82) 55%);
+      }
+      .vplay-btn{
+        width:52px; height:52px; flex:0 0 52px; border-radius:50%; cursor:pointer; border:1px solid rgba(255,255,255,.35);
+        background:linear-gradient(140deg, var(--cyan-deep), #0d9488); color:#fff; display:grid; place-items:center;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 4px 0 #075a7d, 0 12px 24px rgba(0,0,0,.4);
+      }
+      .vplay-btn:active{ transform:translateY(3px); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 1px 0 #075a7d; }
+      .vtitle{ flex:1; min-width:0; color:#fff; }
+      .vtitle b{ display:block; font-size:.98rem; line-height:1.5; }
+      .vtitle span{ font-size:.82rem; color:#b9d6ea; }
+      .vside{ display:flex; flex-direction:column; gap:14px; }
+      .vclip-list{ display:flex; flex-direction:column; gap:10px; }
+      .vclip{
+        display:flex; gap:13px; align-items:center; text-align:start; width:100%; cursor:pointer; padding:13px 15px; min-height:64px;
+        border-radius:16px; background:linear-gradient(180deg, var(--panel-2), var(--panel)); border:1px solid var(--line); color:var(--ink);
+        font-family:inherit; box-shadow:inset 0 1px 0 rgba(190,240,255,.1), 0 4px 0 rgba(3,18,36,.5);
+      }
+      .vclip:hover{ border-color:var(--cyan); }
+      .vclip.is-active{ border-color:var(--teal); }
+      .vclip .vclip-ic{ width:44px; height:44px; flex:0 0 44px; border-radius:12px; display:grid; place-items:center; background:rgba(62,198,243,.12); border:1px solid var(--line); font-size:1.25rem; }
+      .vclip b{ display:block; font-size:1rem; line-height:1.55; }
+      .vclip span{ color:var(--muted); font-size:.85rem; font-weight:300; }
+      .vshare{ border:1px solid var(--line-soft); border-radius:16px; padding:16px; background:rgba(4,17,32,.35); }
+      html[data-theme="light"] .vshare{ background:rgba(255,255,255,.7); }
+      .vshare h3{ margin:0 0 10px; font-size:1rem; }
+      .vshare-btns{ display:flex; gap:9px; flex-wrap:wrap; }
+      .share-btn.tt{ background:#111; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 4px 0 #000, 0 10px 20px rgba(1,10,22,.35); }
+      @media (max-width:760px){ .video-layout{ grid-template-columns:1fr; } .vplayer{ max-width:400px; } }
+      /* ===== البحث الذكي في الأسئلة ===== */
+      .ask-box{
+        border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:18px;
+        background:linear-gradient(120deg, rgba(62,198,243,.09), rgba(47,230,176,.06));
+        box-shadow:inset 0 1px 0 rgba(190,240,255,.12), 0 5px 0 rgba(3,18,36,.45), 0 16px 34px rgba(1,10,22,.35);
+      }
+      html[data-theme="light"] .ask-box{ background:rgba(255,255,255,.85); }
+      .ask-box h3{ margin:0 0 6px; font-size:1.12rem; }
+      .ask-box > p{ margin:0 0 14px; color:var(--muted); font-weight:300; font-size:.95rem; }
+      .ask-form{ display:flex; gap:8px; flex-wrap:wrap; }
+      .ask-form input{
+        flex:1; min-width:200px; padding:12px 18px; border-radius:999px; min-height:50px;
+        background:var(--panel); border:1px solid var(--line); color:var(--ink); font-family:inherit; font-size:1rem;
+      }
+      html[data-theme="light"] .ask-form input{ background:#fff; }
+      .ask-form input:focus{ outline:2px solid var(--cyan); outline-offset:1px; }
+      .ask-results{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+      .ask-results:empty{ margin-top:0; }
+      .ask-hit{
+        display:block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+        background:rgba(4,17,32,.4); transition:border-color .15s ease, transform .15s ease;
+      }
+      html[data-theme="light"] .ask-hit{ background:#fff; }
+      .ask-hit:hover{ border-color:var(--cyan); transform:translateY(-1px); }
+      .ask-hit .ask-hit-tag{ font-size:.75rem; font-weight:700; color:var(--teal); }
+      html[data-theme="light"] .ask-hit .ask-hit-tag{ color:#0b6e4f; }
+      .ask-hit b{ display:block; font-size:1.02rem; line-height:1.6; margin:3px 0 4px; }
+      .ask-hit p{ margin:0; color:var(--muted); font-size:.92rem; font-weight:300; }
+      .ask-none{ color:var(--muted); margin:0; font-weight:300; }
+      /* ===== مجتمع واتساب ===== */
+      .wa-community{
+        display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:18px; align-items:stretch;
+      }
+      .wa-card{
+        border:1px solid rgba(47,230,176,.4); border-radius:var(--radius); padding:24px;
+        background:linear-gradient(140deg, rgba(31,170,85,.14), rgba(62,198,243,.07));
+        box-shadow:inset 0 1px 0 rgba(190,255,230,.16), 0 6px 0 rgba(6,50,32,.55), 0 22px 46px rgba(1,12,26,.4);
+        display:flex; flex-direction:column;
+      }
+      html[data-theme="light"] .wa-card{ background:rgba(255,255,255,.85); }
+      .wa-card h3{ margin:0 0 8px; font-size:1.25rem; display:flex; align-items:center; gap:10px; }
+      .wa-card p{ margin:0 0 12px; color:var(--muted); font-weight:300; }
+      .wa-perks{ margin:0 0 18px; padding:0; list-style:none; }
+      .wa-perks li{ position:relative; padding-inline-start:26px; margin-bottom:8px; color:var(--muted); font-weight:300; }
+      .wa-perks li::before{ content:"✓"; position:absolute; inset-inline-start:2px; color:var(--teal); font-weight:800; }
+      html[data-theme="light"] .wa-perks li::before{ color:#0b6e4f; }
+      .wa-card .btn{ margin-top:auto; justify-content:center; }
+      .wa-news-card{
+        border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+        background:linear-gradient(180deg, var(--panel-2), var(--panel)); display:flex; flex-direction:column;
+      }
+      .wa-news-card h3{ margin:0 0 8px; font-size:1.15rem; }
+      .wa-news-card p{ margin:0 0 14px; color:var(--muted); font-weight:300; font-size:.95rem; }
+      @media (max-width:760px){ .wa-community{ grid-template-columns:1fr; } }
+      /* ===== الملخص الإنجليزي داخل الكروت وصفحات المقالات ===== */
+      .en-summary{
+        display:block; margin-top:8px; padding:10px 12px; border-radius:10px; direction:ltr; text-align:left;
+        background:rgba(62,198,243,.08); border:1px solid var(--line-soft);
+        color:var(--muted); font-size:.88rem; line-height:1.6; font-weight:400;
+      }
+      .en-summary b{ color:var(--cyan); display:block; font-size:.75rem; letter-spacing:.4px; margin-bottom:3px; }
+      .article-en-banner{
+        margin:18px 24px 0; padding:14px 16px; border-radius:12px; direction:ltr; text-align:left;
+        background:rgba(62,198,243,.08); border:1px solid var(--line); color:var(--muted); font-size:.95rem; line-height:1.7;
+      }
+      .article-en-banner b{ color:var(--ink); display:block; margin-bottom:4px; }
+      @media (max-width:560px){ .article-en-banner{ margin-inline:18px; } }
+      html[dir="ltr"] .vscene .vk{ direction:ltr; }
+      @media (prefers-reduced-motion: reduce){
+        .vscene{ transition:none; } .quiz-progress i{ transition:none; } .ask-hit{ transition:none; }
+      }
+
     </style>
   </head>
   <body>
@@ -1113,6 +1290,10 @@
           <button type="button" class="tool-btn" id="fontToggle" aria-pressed="false">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>
             خط أكبر للقراءة
+          </button>
+          <button type="button" class="tool-btn" id="langToggle" aria-pressed="false" aria-label="Switch to English">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langLabel" dir="ltr">English</span>
           </button>
         </div>
       </header>
@@ -1896,12 +2077,84 @@
           </div>
         </section>
 
+        <section class="block" id="videos">
+          <h2 class="section-title">
+            <span class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3ec6f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+            فيديوهات قصيرة من المقالات
+          </h2>
+          <p class="section-sub">مقاطع قصيرة عمودية بأهم معلومات مقالات Elinfection — اختر مقطعًا واضغط تشغيل، وشاركه مع من يهمه الأمر.</p>
+          <div class="video-layout">
+            <div class="vplayer" id="vplayer" aria-label="مشغل الفيديوهات القصيرة">
+              <div class="vplayer-top"><div class="vsegs" id="vsegs" aria-hidden="true"></div></div>
+              <div id="vscenes"></div>
+              <div class="vplayer-ui">
+                <button type="button" class="vplay-btn" id="vplayBtn" aria-label="تشغيل الفيديو">
+                  <svg id="vplayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                </button>
+                <div class="vtitle"><b id="vclipTitle">فيروس RSV — الفيروس المخلوي التنفسي</b><span id="vclipMeta">مقطع قصير · من مقالات Elinfection</span></div>
+              </div>
+            </div>
+            <div class="vside">
+              <div class="vclip-list" id="vclipList" role="group" aria-label="قائمة المقاطع القصيرة"></div>
+              <div class="vshare">
+                <h3>شارك المقطع</h3>
+                <div class="vshare-btns">
+                  <a class="share-btn fb" id="vshareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felinfection.vercel.app%2F%23videos" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+                  <a class="share-btn tt" href="https://www.tiktok.com/@elinfection" target="_blank" rel="noopener noreferrer">تيك توك Elinfection</a>
+                  <a class="share-btn wa" id="vshareWa" href="https://wa.me/?text=%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%85%D9%86%20Elinfection%3A%20https%3A%2F%2Felinfection.vercel.app%2F%23videos" target="_blank" rel="noopener noreferrer">واتساب</a>
+                </div>
+                <p style="margin:10px 0 0;color:var(--muted);font-size:.88rem;font-weight:300">انشر المقطع على فيسبوك من الزر، أو افتح حسابنا على تيك توك لمتابعة المقاطع أولًا بأول.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="community">
+          <h2 class="section-title">
+            <span class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2fe6b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+            مجتمع Elinfection
+          </h2>
+          <p class="section-sub">انضم لمجتمع Elinfection ويوصلك كل جديد أولًا بأول — على واتساب أو على بريدك الإلكتروني.</p>
+          <div class="wa-community">
+            <div class="wa-card">
+              <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="#2fe6b0" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> قناة Elinfection على واتساب</h3>
+              <p>قناة واتساب الرسمية للموقع — اشترك فيها وهيوصلك على موبايلك:</p>
+              <ul class="wa-perks">
+                <li>المقال الطبي اليومي الجديد فور نشره على الموقع.</li>
+                <li>الكتب الجديدة وروابط تحميلها أول ما تنزل.</li>
+                <li>آخر تحديثات الأمراض حول العالم والفيديوهات القصيرة الجديدة.</li>
+              </ul>
+              <a class="btn btn-wa" href="https://whatsapp.com/channel/0029VbCU1wn8vd1UIG4nFt29" target="_blank" rel="noopener noreferrer">انضم لقناة واتساب الآن</a>
+            </div>
+            <div class="wa-news-card">
+              <h3>النشرة البريدية اليومية</h3>
+              <p>لو تفضّل الإيميل: اشترك في نشرة Elinfection البريدية وهيوصلك المقال اليومي الجديد وكل كتاب جديد على بريدك مباشرة.</p>
+              <form class="mail-form" id="waNewsletterForm" novalidate>
+                <label class="sr-only" for="waNewsletterEmail">بريدك الإلكتروني</label>
+                <input type="email" id="waNewsletterEmail" name="email" placeholder="بريدك الإلكتروني" autocomplete="email" dir="ltr" />
+                <button type="submit" class="btn btn-primary">اشترك في النشرة</button>
+              </form>
+              <p class="form-msg" id="waNewsletterMsg" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
         <section class="block" id="faq">
           <h2 class="section-title">
             <span class="tick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3ec6f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span>
             أسئلة شائعة
           </h2>
           <p class="section-sub">إجابات سريعة عن أكثر الأسئلة تكرارًا في الطب والصحة العامة ومكافحة العدوى.</p>
+          <div class="ask-box">
+            <h3>اسأل Elinfection — بحث ذكي في مقالات الموقع</h3>
+            <p>اكتب سؤالك أو كلمة مفتاحية، وهنبحث في مقالات الموقع الـ43 ونعرض لك أقرب مقال أو مقالين لإجابتك — البحث داخل محتوى الموقع فقط.</p>
+            <form class="ask-form" id="askForm">
+              <label class="sr-only" for="askInput">اكتب سؤالك الطبي</label>
+              <input type="search" id="askInput" placeholder="مثال: إمتى الحمى عند الأطفال تبقى خطيرة؟" autocomplete="off" />
+              <button type="submit" class="btn btn-primary">ابحث في المقالات</button>
+            </form>
+            <div class="ask-results" id="askResults" aria-live="polite"></div>
+          </div>
           <div class="faq">
           <details>
             <summary><span>ما هو مرض السكري وما أعراضه وكيف أقي نفسي منه؟</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
@@ -3142,6 +3395,18 @@
           </article>
     </div>
 
+    <div class="quiz-overlay" id="quizOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <div class="quiz-sheet">
+        <div class="quiz-head">
+          <h3 id="quizTitle">اختبار الكتاب</h3>
+          <button type="button" class="quiz-close" id="quizClose" aria-label="إغلاق الاختبار">✕</button>
+        </div>
+        <p style="margin:0;color:var(--muted);font-weight:300" id="quizSub">10 أسئلة اختيار من متعدد — النجاح من 7 درجات.</p>
+        <div class="quiz-progress" aria-hidden="true"><i id="quizBar"></i></div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+
     <div class="notify-banner" id="notifyBanner" role="dialog" aria-labelledby="notifyTitle" aria-describedby="notifyDesc" hidden>
       <button type="button" class="notify-close" id="notifyCloseBtn" aria-label="إغلاق رسالة الإشعارات">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -4044,6 +4309,852 @@
 
       selectOrgan("lungs");
     })();
+    </script>
+    <script>
+    "use strict";
+    /* ============================================================
+       اختبارات الكتب والشهادات — فيديوهات قصيرة — بحث ذكي — مجتمع
+       ============================================================ */
+    var SITE_URL = "https://elinfection.vercel.app/";
+
+    /* ---------- 1) اختبارات الكتب والشهادات ---------- */
+    var QUIZZES = [
+      { qs: [
+        ["ما أول خطوة عند العثور على شخص فاقد للوعي؟", ["إعطاؤه ماءً أو طعامًا فورًا", "تأمين المكان ثم التأكد من استجابته وتنفسه وطلب المساعدة", "تحريكه وحمله لأقرب سرير", "الانتظار حتى يستيقظ وحده"], 1],
+        ["ما المعدل الصحيح لضغطات الصدر في الإنعاش القلبي للبالغ؟", ["60 ضغطة في الدقيقة", "80 ضغطة في الدقيقة", "100–120 ضغطة في الدقيقة", "150 ضغطة في الدقيقة"], 2],
+        ["ما العمق الصحيح لضغطات الصدر عند البالغ؟", ["2–3 سم", "5–6 سم", "10 سم", "بأقصى قوة ممكنة"], 1],
+        ["ما نسبة الضغطات إلى الأنفاس في إنعاش البالغ بمنقذ واحد؟", ["15 ضغطة : نفسان", "5 ضغطات : نفس واحد", "30 ضغطة : نفسان", "10 ضغطات : 10 أنفاس"], 2],
+        ["شخص بالغ واعٍ اختنق بجسم غريب ولا يستطيع الكلام أو السعال، ماذا تفعل؟", ["تعطيه ماءً ليشرب", "تضربه على ظهره وهو جالس فقط", "مناورة هايمليش: ضغطات بطنية سريعة للداخل والأعلى", "تنتظر حتى يفقد الوعي"], 2],
+        ["ما الإجراء الأول لإيقاف نزيف شديد من جرح في الذراع؟", ["وضع ثلج فقط", "ضغط مباشر وقوي على الجرح بقطعة قماش نظيفة ورفع الطرف", "غسل الجرح بمطهر مركز", "ربط الذراع من الأعلى دائمًا"], 1],
+        ["ما أول إجراء عند حدوث حرق بسيط؟", ["وضع معجون أسنان على الحرق", "وضع ثلج مباشرة على الجلد", "تبريد الحرق بماء جارٍ فاتر لمدة 10–20 دقيقة", "تغطيته بقطن جاف فورًا"], 2],
+        ["متى نضع المصاب في وضع الإفاقة (على جانبه)؟", ["عندما يكون فاقدًا للوعي لكنه يتنفس بشكل طبيعي", "عندما يتوقف تنفسه", "عند كسر في الساق فقط", "لا يُستخدم أبدًا"], 0],
+        ["ما التصرف الصحيح عند الاشتباه في كسر بالساق؟", ["محاولة إعادة العظمة لمكانها", "تثبيت الطرف وعدم تحريكه وطلب المساعدة", "جعله يمشي لاختبار الكسر", "تدليك مكان الكسر"], 1],
+        ["في اختصار FAST للسكتة الدماغية، ماذا يعني حرف T؟", ["درجة الحرارة", "الوقت: التصرف فورًا والاتصال بالإسعاف", "العلاج المنزلي", "التنفس"], 1]
+      ]},
+      { qs: [
+        ["ما أهم إجراء منفرد لمنع انتقال العدوى داخل المستشفى؟", ["لبس القفازات طوال الوقت", "نظافة الأيدي", "تعقيم الأرضيات يوميًا", "لبس الكمامة"], 1],
+        ["كم عدد «اللحظات» التي حددتها منظمة الصحة العالمية لنظافة الأيدي؟", ["ثلاث لحظات", "أربع لحظات", "خمس لحظات", "سبع لحظات"], 2],
+        ["ما تركيز الكحول المناسب في مطهر فرك الأيدي؟", ["10–20%", "30–40%", "60–80%", "100%"], 2],
+        ["ما مدة فرك الأيدي بالمطهر الكحولي؟", ["5 ثوانٍ", "20–30 ثانية", "دقيقتان", "5 دقائق"], 1],
+        ["ما مدة غسل الأيدي بالماء والصابون؟", ["10 ثوانٍ", "40–60 ثانية", "3 دقائق", "لا توجد مدة محددة"], 1],
+        ["كيف يعمل جهاز الأوتوكلاف؟", ["بأشعة الشمس", "بالبخار المشبع تحت ضغط وحرارة عالية", "بالهواء البارد", "بالموجات الصوتية"], 1],
+        ["ما درجة الحرارة الشائعة لدورة تعقيم الأوتوكلاف؟", ["60°م", "90°م", "121°م", "200°م"], 2],
+        ["ما أول إجراء بعد وخز إبرة ملوثة؟", ["عصر الجرح بقوة", "غسل مكان الوخز بالماء والصابون فورًا وإبلاغ مسؤول مكافحة العدوى", "تجاهل الأمر إن لم يوجد دم", "وضع مطهر مركز والانتظار أسبوعًا"], 1],
+        ["أين تُلقى الإبر والأدوات الحادة بعد الاستخدام؟", ["في كيس النفايات العادي", "في علبة أمان مقاومة للثقب مخصصة للأدوات الحادة", "على طاولة الإجراءات", "في جيب المريلة"], 1],
+        ["الاحتياطات القياسية في مكافحة العدوى تُطبق مع…", ["مرضى العزل فقط", "الحالات المؤكدة فقط", "كل المرضى في كل الأوقات", "أقسام العمليات فقط"], 2]
+      ]},
+      { qs: [
+        ["ما آخر قطعة تُلبس من معدات الوقاية الشخصية؟", ["المريلة (الجاون)", "القفازات", "الماسك", "النظارة الواقية"], 1],
+        ["عند خلع معدات الوقاية، ما أول قطعة تُخلع عادة؟", ["الماسك", "النظارة", "القفازات لأنها الأكثر تلوثًا", "المريلة"], 2],
+        ["عدوى تنتقل بالرذاذ مثل الإنفلونزا تحتاج أساسًا إلى…", ["غرفة ضغط سلبي", "ماسك جراحي وتباعد مناسب", "بدلة كاملة معقمة", "لا شيء"], 1],
+        ["احتياطات العدوى المنقولة بالهواء (مثل السل والحصبة) تتطلب…", ["ماسكًا قماشيًا فقط", "غرفة عزل بضغط سلبي وماسك N95", "فتح النوافذ فقط", "قفازات فقط"], 1],
+        ["ما الفرق الجوهري بين التطهير والتعقيم؟", ["لا يوجد فرق", "التعقيم يقضي على كل الميكروبات بما فيها الأبواغ، والتطهير يقللها لمستوى آمن", "التطهير أقوى من التعقيم", "التعقيم بالماء فقط"], 1],
+        ["أي مما يلي يُعد من مؤشرات التعقيم؟", ["مؤشرات كيميائية وبيولوجية وفيزيائية", "لون الغلاف فقط", "رائحة الأدوات", "وزن الحزمة"], 0],
+        ["ما المطهر الشائع الاستخدام لتطهير الأسطح وانسكابات الدم في المنشآت الصحية؟", ["الماء المقطر", "هيبوكلوريت الصوديوم (الكلور) بالتركيز الصحيح", "زيت الزيتون", "الخل فقط"], 1],
+        ["تُشخَّص العدوى المرتبطة بالرعاية الصحية عادة عندما تظهر بعد…", ["ساعة من الدخول", "48 ساعة أو أكثر من دخول المستشفى", "شهر من الخروج", "قبل الدخول"], 1],
+        ["ما السلوك الذي يزيد مقاومة البكتيريا للمضادات الحيوية؟", ["إكمال الجرعة كاملة", "استخدام المضاد بدون داعٍ أو إيقافه مبكرًا", "غسل الأيدي", "أخذ اللقاحات"], 1],
+        ["«قبل إجراء نظيف أو معقم» هي أي لحظة من لحظات نظافة الأيدي؟", ["الأولى", "الثانية", "الثالثة", "الخامسة"], 1]
+      ]},
+      { qs: [
+        ["الإنفلونزا ونزلات البرد تسببها أساسًا…", ["بكتيريا", "فيروسات", "فطريات", "طفيليات"], 1],
+        ["هل يعالج المضاد الحيوي الإنفلونزا؟", ["نعم دائمًا", "لا، لأنها عدوى فيروسية", "نعم لو أُخذ مبكرًا", "فقط للأطفال"], 1],
+        ["ينتقل التهاب الكبد B وC أساسًا عبر…", ["المصافحة والعناق", "الدم وسوائل الجسم والأدوات الملوثة", "الهواء", "الماء الملوث فقط"], 1],
+        ["كيف ينتقل مرض السل (الدرن)؟", ["بلمس الجلد", "باستنشاق رذاذ سعال أو عطس شخص مصاب", "بلدغ الحشرات", "بتناول الطعام"], 1],
+        ["أي مما يلي خطوة أساسية للوقاية من التسمم الغذائي؟", ["ترك الطعام المطبوخ خارج الثلاجة طوال اليوم", "فصل الطعام النيء عن المطبوخ والطهي الجيد والحفظ المبرد", "غسل اللحوم بالماء فقط", "تذوق الطعام للتأكد من سلامته"], 1],
+        ["من العلامات المميزة للحصبة…", ["طفح جلدي أحمر يبدأ عادة من الوجه مع حرارة عالية", "ألم في الأسنان فقط", "إسهال فقط", "صفير في الصدر فقط"], 0],
+        ["ينتقل فيروس إيبولا أساسًا عبر…", ["الهواء لمسافات بعيدة", "التلامس المباشر مع دم وسوائل جسم المصاب", "شرب الماء", "لدغ البعوض"], 1],
+        ["ينتقل كوفيد-19 أساسًا عبر…", ["الرذاذ والهواء خاصة في الأماكن المغلقة سيئة التهوية", "الطعام المطبوخ", "الماء", "لمس الورق"], 0],
+        ["متى يكون المضاد الحيوي مفيدًا فعلًا؟", ["في كل نزلة برد", "عند وجود عدوى بكتيرية يحددها الطبيب", "للوقاية قبل أي مرض", "عند ارتفاع الحرارة فقط"], 1],
+        ["يُؤخذ لقاح الإنفلونزا الموسمي…", ["مرة واحدة في العمر", "كل سنتين", "سنويًا", "عند المرض فقط"], 2]
+      ]},
+      { qs: [
+        ["ماذا تعني «مناعة القطيع»؟", ["أن يمرض الجميع مرة واحدة", "حماية من لا يستطيع التطعيم بارتفاع نسبة المطعمين في المجتمع", "مناعة تنتقل بالوراثة فقط", "أخذ كل اللقاحات في يوم واحد"], 1],
+        ["تبدأ تطعيمات الأطفال الإجبارية في مصر من…", ["عمر سنة", "عمر المدرسة", "الولادة مباشرة", "عمر سنتين"], 2],
+        ["أي مما يلي علامة على جفاف الطفل المصاب بالإسهال؟", ["كثرة البول", "قلة البول وجفاف الفم والبكاء بدون دموع", "زيادة الوزن", "نوم طبيعي ونشاط عادي"], 1],
+        ["ما العلاج الأساسي الأول لإسهال الأطفال مع الجفاف؟", ["إيقاف كل السوائل", "محلول معالجة الجفاف الفموي (ORS)", "مضاد حيوي دائمًا", "مشروبات غازية"], 1],
+        ["رضيع عمره أقل من 3 شهور وحرارته 38°م أو أكثر — التصرف الصحيح؟", ["خافض حرارة والانتظار أسبوعًا", "مراجعة الطبيب أو الطوارئ فورًا", "كمادات فقط", "لا شيء، هذا طبيعي دائمًا"], 1],
+        ["سكر دم صائم 126 ملجم/ديسيلتر أو أكثر في تحليلين منفصلين يعني غالبًا…", ["سكر طبيعي", "تشخيص مرض السكري", "نقص سكر", "خطأ معملي دائمًا"], 1],
+        ["ما قياس ضغط الدم الطبيعي؟", ["أقل من 120/80", "140/90", "160/100", "90/60 دائمًا فقط"], 0],
+        ["أي مما يلي من تطعيمات الكبار الموصى بها؟", ["لقاح الإنفلونزا سنويًا", "لا توجد تطعيمات للكبار", "لقاح الحصبة كل شهر", "كل اللقاحات تُعاد سنويًا"], 0],
+        ["الكولسترول «الضار» الذي نهدف لخفضه يرمز له بـ…", ["HDL", "LDL", "HbA1c", "ORS"], 1],
+        ["المتابعة الدورية لصحة الأسرة تشمل…", ["قياس الضغط والسكر دوريًا ومراجعة التطعيمات", "زيارة الطبيب عند الألم الشديد فقط", "التحاليل كل عشر سنوات", "لا حاجة لأي متابعة"], 0]
+      ]}
+    ];
+    var quizOverlay = document.getElementById("quizOverlay");
+    var quizBody = document.getElementById("quizBody");
+    var quizTitle = document.getElementById("quizTitle");
+    var quizBar = document.getElementById("quizBar");
+    var quizState = { book: 0, idx: 0, score: 0, locked: false, bookName: "" };
+    var bookCards = Array.prototype.slice.call(document.querySelectorAll(".books-grid .book-card"));
+    bookCards.forEach(function(card, i){
+      if (!QUIZZES[i]) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-ghost quiz-open-btn";
+      btn.textContent = "اختبر نفسك — 10 أسئلة واحصل على شهادة";
+      btn.addEventListener("click", function(){ openQuiz(i); });
+      card.appendChild(btn);
+    });
+    function openQuiz(i){
+      var card = bookCards[i];
+      quizState = { book: i, idx: 0, score: 0, locked: false, bookName: card ? card.querySelector("h3").textContent : "كتاب Elinfection" };
+      quizTitle.textContent = "اختبار كتاب: " + quizState.bookName;
+      quizOverlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      renderQuizQ();
+    }
+    function closeQuiz(){
+      quizOverlay.hidden = true;
+      document.body.style.overflow = "";
+    }
+    document.getElementById("quizClose").addEventListener("click", closeQuiz);
+    quizOverlay.addEventListener("click", function(e){ if (e.target === quizOverlay) closeQuiz(); });
+    function renderQuizQ(){
+      var data = QUIZZES[quizState.book];
+      var total = data.qs.length;
+      quizBar.style.width = Math.round((quizState.idx / total) * 100) + "%";
+      if (quizState.idx >= total){ renderQuizResult(); return; }
+      var q = data.qs[quizState.idx];
+      quizState.locked = false;
+      quizBody.innerHTML = "";
+      var p = document.createElement("p");
+      p.className = "quiz-q";
+      p.textContent = "سؤال " + (quizState.idx + 1) + " من " + total + ": " + q[0];
+      quizBody.appendChild(p);
+      var opts = document.createElement("div");
+      opts.className = "quiz-opts";
+      q[1].forEach(function(optText, oi){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = optText;
+        b.addEventListener("click", function(){ answerQuiz(oi, b, opts); });
+        opts.appendChild(b);
+      });
+      quizBody.appendChild(opts);
+      var fb = document.createElement("p");
+      fb.className = "quiz-feedback";
+      fb.id = "quizFeedback";
+      fb.setAttribute("aria-live", "polite");
+      quizBody.appendChild(fb);
+    }
+    function answerQuiz(oi, btn, opts){
+      if (quizState.locked) return;
+      quizState.locked = true;
+      var q = QUIZZES[quizState.book].qs[quizState.idx];
+      var right = q[2];
+      var buttons = opts.querySelectorAll(".quiz-opt");
+      Array.prototype.forEach.call(buttons, function(b, bi){
+        b.disabled = true;
+        if (bi === right) b.classList.add("is-right");
+      });
+      var fb = document.getElementById("quizFeedback");
+      if (oi === right){
+        quizState.score++;
+        fb.textContent = "إجابة صحيحة — أحسنت!";
+        fb.classList.add("ok");
+      } else {
+        btn.classList.add("is-wrong");
+        fb.textContent = "إجابة غير صحيحة — الإجابة الصحيحة محددة بالأخضر.";
+        fb.classList.add("bad");
+      }
+      var next = document.createElement("button");
+      next.type = "button";
+      next.className = "btn btn-primary quiz-next";
+      next.textContent = quizState.idx + 1 >= QUIZZES[quizState.book].qs.length ? "عرض النتيجة" : "السؤال التالي";
+      next.addEventListener("click", function(){ quizState.idx++; renderQuizQ(); });
+      quizBody.appendChild(next);
+      next.focus();
+    }
+    function renderQuizResult(){
+      quizBar.style.width = "100%";
+      var total = QUIZZES[quizState.book].qs.length;
+      var passed = quizState.score >= 7;
+      quizBody.innerHTML = "";
+      var wrap = document.createElement("div");
+      wrap.className = "quiz-score";
+      var big = document.createElement("div");
+      big.className = "big";
+      big.textContent = quizState.score + " / " + total;
+      wrap.appendChild(big);
+      var msg = document.createElement("p");
+      msg.textContent = passed
+        ? "مبروك! نجحت في اختبار كتاب «" + quizState.bookName + "». اكتب اسمك واحصل على شهادة إتمام من Elinfection."
+        : "نتيجتك أقل من 7 — راجع الكتاب وحاول مرة أخرى، النجاح من 7 درجات.";
+      wrap.appendChild(msg);
+      quizBody.appendChild(wrap);
+      if (!passed){
+        var retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn btn-primary quiz-next";
+        retry.textContent = "إعادة الاختبار";
+        retry.addEventListener("click", function(){ openQuiz(quizState.book); });
+        quizBody.appendChild(retry);
+        return;
+      }
+      var form = document.createElement("div");
+      form.className = "cert-form";
+      var nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.id = "certName";
+      nameInput.placeholder = "اكتب اسمك كما سيظهر على الشهادة";
+      nameInput.setAttribute("aria-label", "اسمك على الشهادة");
+      var genBtn = document.createElement("button");
+      genBtn.type = "button";
+      genBtn.className = "btn btn-primary";
+      genBtn.textContent = "إنشاء الشهادة";
+      form.appendChild(nameInput);
+      form.appendChild(genBtn);
+      quizBody.appendChild(form);
+      var holder = document.createElement("div");
+      holder.id = "certHolder";
+      quizBody.appendChild(holder);
+      genBtn.addEventListener("click", function(){
+        var name = nameInput.value.trim();
+        if (!name){ nameInput.focus(); return; }
+        buildCertificate(name, holder);
+      });
+    }
+    function buildCertificate(name, holder){
+      holder.innerHTML = "";
+      var canvas = document.createElement("canvas");
+      canvas.width = 1200; canvas.height = 850;
+      var ctx = canvas.getContext("2d");
+      var grad = ctx.createLinearGradient(0, 0, 1200, 850);
+      grad.addColorStop(0, "#081d33"); grad.addColorStop(1, "#0a2542");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 850);
+      ctx.strokeStyle = "#2fe6b0"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, 1128, 778);
+      ctx.strokeStyle = "rgba(62,198,243,.5)"; ctx.lineWidth = 2; ctx.strokeRect(56, 56, 1088, 738);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#2fe6b0";
+      ctx.font = "800 54px Archivo, sans-serif";
+      ctx.fillText("Elinfection", 600, 150);
+      ctx.fillStyle = "#eaf6ff";
+      ctx.font = "700 58px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillText("شهادة إتمام", 600, 245);
+      ctx.font = "400 30px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillStyle = "#a7c3d9";
+      ctx.fillText("تشهد منصة Elinfection بأن", 600, 330);
+      ctx.fillStyle = "#7ce7ff";
+      ctx.font = "700 64px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillText(name, 600, 425);
+      ctx.fillStyle = "#eaf6ff";
+      ctx.font = "400 32px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillText("قد أتمّ بنجاح اختبار كتاب", 600, 505);
+      ctx.font = "700 38px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillStyle = "#2fe6b0";
+      ctx.fillText("«" + quizState.bookName + "»", 600, 565);
+      ctx.fillStyle = "#a7c3d9";
+      ctx.font = "400 30px 'IBM Plex Sans Arabic', sans-serif";
+      var dateStr = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+      ctx.fillText("النتيجة: " + quizState.score + " من 10 · التاريخ: " + dateStr, 600, 640);
+      ctx.font = "600 28px 'IBM Plex Sans Arabic', sans-serif";
+      ctx.fillStyle = "#eaf6ff";
+      ctx.fillText("Ziad Salem — مؤسس Elinfection", 600, 735);
+      var preview = document.createElement("div");
+      preview.className = "cert-preview";
+      preview.appendChild(canvas);
+      holder.appendChild(preview);
+      var actions = document.createElement("div");
+      actions.className = "cert-actions";
+      var dl = document.createElement("a");
+      dl.className = "btn btn-primary";
+      dl.textContent = "تحميل الشهادة PNG";
+      dl.href = canvas.toDataURL("image/png");
+      dl.setAttribute("download", "elinfection-certificate.png");
+      var shareText = encodeURIComponent("حصلت على شهادة إتمام من Elinfection في كتاب «" + quizState.bookName + "» بنتيجة " + quizState.score + "/10 — جرّب الاختبار بنفسك: " + SITE_URL);
+      var wa = document.createElement("a");
+      wa.className = "btn btn-wa";
+      wa.textContent = "مشاركة على واتساب";
+      wa.href = "https://wa.me/?text=" + shareText;
+      wa.target = "_blank"; wa.rel = "noopener noreferrer";
+      var fb = document.createElement("a");
+      fb.className = "btn btn-ghost";
+      fb.textContent = "مشاركة على فيسبوك";
+      fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SITE_URL);
+      fb.target = "_blank"; fb.rel = "noopener noreferrer";
+      actions.appendChild(dl); actions.appendChild(wa); actions.appendChild(fb);
+      holder.appendChild(actions);
+    }
+
+    /* ---------- 2) الفيديوهات القصيرة ---------- */
+    var CLIPS = [
+      { title: "فيروس RSV — الفيروس المخلوي التنفسي", meta: "مقطع قصير · 30 ثانية · من مقالات Elinfection", listDesc: "ما هو؟ أعراضه، والفئات الأكثر عرضة، والوقاية",
+        scenes: [
+          { k: "فيروس RSV", big: "RSV", t: "الفيروس المخلوي التنفسي", p: "فيروس تنفسي شائع يصيب الرئتين وممرات التنفس، وينشط أكثر في موسم الشتاء — وهو من الفيروسات التنفسية التي تتابعها مقالات Elinfection." },
+          { k: "الأعراض", big: "1", t: "أعراض غالبًا شبه البرد", p: "رشح واحتقان أنف وسعال وحرارة خفيفة. عند الرضّع قد تظهر صعوبة في الرضاعة وسرعة في التنفس وصفير." },
+          { k: "الأكثر عرضة", big: "2", t: "مين لازم ياخد باله أكتر؟", p: "الرضّع خصوصًا أقل من 6 شهور، وكبار السن، وأصحاب ضعف المناعة وأمراض القلب والرئة المزمنة." },
+          { k: "علامات الخطر", big: "!", t: "روح المستشفى فورًا لو لاحظت", p: "صعوبة أو سرعة شديدة في التنفس، ازرقاق الشفايف، خمول شديد أو رفض الرضاعة عند الرضيع — وفي الطوارئ اتصل بـ 123." },
+          { k: "الوقاية", big: "3", t: "الوقاية بسيطة وفعّالة", p: "غسل الأيدي بانتظام، آداب السعال والعطس، تهوية جيدة، وعدم تقبيل الرضّع وأنت مريض — واسأل الطبيب عن وسائل الوقاية المناعية للرضّع الأكثر عرضة." },
+          { k: "Elinfection", big: "✚", t: "معرفة موثوقة تحمي أسرتك", p: "تابع مقالات وفيديوهات Elinfection اليومية في مكافحة العدوى والصحة العامة. المصدر: CDC ومقالات Elinfection." }
+        ]},
+      { title: "اللحظات الخمس لنظافة الأيدي", meta: "مقطع قصير · 30 ثانية · من مقال Elinfection", listDesc: "أهم إجراء منفرد لمنع العدوى — في خمس لحظات",
+        scenes: [
+          { k: "نظافة الأيدي", big: "✚", t: "أهم إجراء لمنع العدوى", p: "منظمة الصحة العالمية حددت خمس لحظات أساسية لنظافة الأيدي داخل المنشآت الصحية." },
+          { k: "اللحظة 1", big: "1", t: "قبل لمس المريض", p: "نظّف إيديك قبل أي تلامس مع المريض لحمايته من ميكروبات إيديك." },
+          { k: "اللحظة 2", big: "2", t: "قبل إجراء نظيف أو معقّم", p: "زي تركيب كانيولا أو تغيير ضمادة — لحماية المريض من عدوى أثناء الإجراء." },
+          { k: "اللحظتان 3 و4", big: "3", t: "بعد التعرض وبعد لمس المريض", p: "بعد التعرض لسوائل الجسم، وبعد لمس المريض — لحمايتك وحماية البيئة حولك." },
+          { k: "اللحظة 5", big: "5", t: "بعد لمس محيط المريض", p: "السرير والأجهزة حول المريض قد تحمل الميكروبات حتى بدون لمس المريض نفسه." },
+          { k: "الطريقة", big: "✓", t: "إزاي تنظف إيديك صح؟", p: "فرك بمطهر كحولي 60–80% لمدة 20–30 ثانية، أو غسل بالماء والصابون 40–60 ثانية — والغسل إلزامي لو الإيدين متسخة بوضوح." }
+        ]},
+      { title: "متى تكون الحمى خطيرة عند الأطفال؟", meta: "مقطع قصير · 30 ثانية · من مقال Elinfection", listDesc: "علامات تستدعي الطبيب أو الطوارئ فورًا",
+        scenes: [
+          { k: "الحمى", big: "38°", t: "الحمى علامة مش مرض", p: "حرارة فوق 38°م معناها غالبًا إن الجسم بيحارب عدوى. التعامل المبدئي: راحة وسوائل وخافض بالجرعة الصحيحة." },
+          { k: "خطر 1", big: "!", t: "رضيع أقل من 3 شهور", p: "أي حرارة 38°م أو أكثر عند رضيع عمره أقل من 3 شهور تستدعي مراجعة الطبيب أو الطوارئ فورًا." },
+          { k: "خطر 2", big: "!", t: "علامات تنفس ووعي", p: "صعوبة أو سرعة شديدة في التنفس، ازرقاق الشفايف، خمول شديد أو صعوبة في الإيقاظ — طوارئ فورًا." },
+          { k: "خطر 3", big: "!", t: "علامات لا تتجاهلها", p: "تيبّس رقبة، صداع شديد مع قيء، طفح لا يختفي بالضغط، تشنجات، أو علامات جفاف زي قلة البول والبكاء بدون دموع." },
+          { k: "المدة", big: "3", t: "حرارة مستمرة؟", p: "حرارة مستمرة أكثر من 3 أيام، أو عودة الحرارة بعد ما نزلت، تستحق تقييمًا طبيًا مباشرًا." },
+          { k: "Elinfection", big: "✚", t: "في الطوارئ: 123", p: "المعلومات دي توعية عامة وليست تشخيصًا — تقييم حالة طفلك محتاج فحصًا طبيًا. اقرأ المقال الكامل في Elinfection." }
+        ]}
+    ];
+    var vScenesEl = document.getElementById("vscenes");
+    var vSegsEl = document.getElementById("vsegs");
+    var vPlayBtn = document.getElementById("vplayBtn");
+    var vPlayIcon = document.getElementById("vplayIcon");
+    var vClipTitle = document.getElementById("vclipTitle");
+    var vClipMeta = document.getElementById("vclipMeta");
+    var vClipList = document.getElementById("vclipList");
+    var SCENE_MS = 5000;
+    var vState = { clip: 0, scene: 0, playing: false, elapsed: 0, timer: null, last: 0 };
+    CLIPS.forEach(function(clip, ci){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "vclip" + (ci === 0 ? " is-active" : "");
+      var ic = document.createElement("span");
+      ic.className = "vclip-ic";
+      ic.textContent = "▶";
+      var tx = document.createElement("span");
+      var bt = document.createElement("b"); bt.textContent = clip.title;
+      var st = document.createElement("span"); st.textContent = clip.listDesc;
+      tx.appendChild(bt); tx.appendChild(st);
+      b.appendChild(ic); b.appendChild(tx);
+      b.addEventListener("click", function(){ loadClip(ci, true); });
+      vClipList.appendChild(b);
+    });
+    function loadClip(ci, autoplay){
+      stopVTimer();
+      vState.clip = ci; vState.scene = 0; vState.elapsed = 0; vState.playing = false;
+      var clip = CLIPS[ci];
+      vClipTitle.textContent = clip.title;
+      vClipMeta.textContent = clip.meta;
+      vScenesEl.innerHTML = ""; vSegsEl.innerHTML = "";
+      clip.scenes.forEach(function(sc, si){
+        var seg = document.createElement("i");
+        var fill = document.createElement("b");
+        seg.appendChild(fill);
+        vSegsEl.appendChild(seg);
+        var d = document.createElement("div");
+        d.className = "vscene" + (si === 0 ? " on" : "");
+        var k = document.createElement("span"); k.className = "vk"; k.textContent = sc.k;
+        var big = document.createElement("div"); big.className = "vbig"; big.setAttribute("aria-hidden", "true"); big.textContent = sc.big;
+        big.style.color = "#2fe6b0"; big.style.fontFamily = "Archivo, sans-serif"; big.style.fontWeight = "800";
+        var h = document.createElement("h3"); h.textContent = sc.t;
+        var p = document.createElement("p"); p.textContent = sc.p;
+        d.appendChild(k); d.appendChild(big); d.appendChild(h); d.appendChild(p);
+        vScenesEl.appendChild(d);
+      });
+      Array.prototype.forEach.call(vClipList.querySelectorAll(".vclip"), function(el, ei){
+        el.classList.toggle("is-active", ei === ci);
+      });
+      var shareText = encodeURIComponent("شاهد مقطعًا قصيرًا من Elinfection: " + clip.title + " — " + SITE_URL + "#videos");
+      document.getElementById("vshareWa").href = "https://wa.me/?text=" + shareText;
+      setVIcon(false);
+      if (autoplay) playVideo();
+    }
+    function setVIcon(playing){
+      vPlayIcon.innerHTML = playing ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<polygon points="7 4 20 12 7 20 7 4"/>';
+      vPlayBtn.setAttribute("aria-label", playing ? "إيقاف الفيديو مؤقتًا" : "تشغيل الفيديو");
+    }
+    function stopVTimer(){
+      if (vState.timer){ window.clearInterval(vState.timer); vState.timer = null; }
+    }
+    function playVideo(){
+      vState.playing = true;
+      setVIcon(true);
+      vState.last = performance.now();
+      stopVTimer();
+      vState.timer = window.setInterval(function(){
+        var now = performance.now();
+        vState.elapsed += now - vState.last;
+        vState.last = now;
+        var fills = vSegsEl.querySelectorAll("i b");
+        if (fills[vState.scene]) fills[vState.scene].style.width = Math.min(100, (vState.elapsed / SCENE_MS) * 100) + "%";
+        if (vState.elapsed >= SCENE_MS){
+          vState.elapsed = 0;
+          if (fills[vState.scene]) fills[vState.scene].style.width = "100%";
+          vState.scene++;
+          var scenes = vScenesEl.querySelectorAll(".vscene");
+          if (vState.scene >= scenes.length){
+            pauseVideo();
+            vState.scene = scenes.length - 1;
+            return;
+          }
+          Array.prototype.forEach.call(scenes, function(el, ei){ el.classList.toggle("on", ei === vState.scene); });
+        }
+      }, 50);
+    }
+    function pauseVideo(){
+      vState.playing = false;
+      setVIcon(false);
+      stopVTimer();
+    }
+    vPlayBtn.addEventListener("click", function(){
+      if (vState.playing){ pauseVideo(); return; }
+      var scenes = vScenesEl.querySelectorAll(".vscene");
+      if (vState.scene >= scenes.length - 1 && vState.elapsed === 0 && vSegsEl.querySelectorAll("i b")[vState.scene] && vSegsEl.querySelectorAll("i b")[vState.scene].style.width === "100%"){
+        loadClip(vState.clip, true);
+        return;
+      }
+      playVideo();
+    });
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) pauseVideo(); });
+    loadClip(0, false);
+
+    /* ---------- 3) بحث ذكي في الأسئلة الشائعة ---------- */
+    function normalizeAr(s){
+      return (s || "").toLowerCase()
+        .replace(/[ً-ٰٟ]/g, "")
+        .replace(/إ|أ|آ/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ـ/g, "")
+        .replace(/[؟?.,;:!«»"()]/g, " ")
+        .replace(/\s+/g, " ").trim();
+    }
+    var askIndex = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".art-card"), function(card){
+      var id = card.getAttribute("data-id");
+      var titleEl = card.querySelector(".art-card-title");
+      var full = document.getElementById(id);
+      askIndex.push({
+        id: id,
+        title: titleEl ? titleEl.textContent.trim() : id,
+        ntitle: normalizeAr(titleEl ? titleEl.textContent : ""),
+        nbody: normalizeAr(full ? full.textContent : "")
+      });
+    });
+    var STOP = { "ما":1,"هي":1,"هو":1,"في":1,"من":1,"الي":1,"الى":1,"علي":1,"على":1,"ان":1,"كيف":1,"متي":1,"متى":1,"لماذا":1,"هل":1,"عند":1,"بعد":1,"قبل":1,"لو":1,"يا":1,"ده":1,"دي":1,"ايه":1,"إيه":1 };
+    document.getElementById("askForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var box = document.getElementById("askResults");
+      var raw = document.getElementById("askInput").value;
+      var q = normalizeAr(raw);
+      box.innerHTML = "";
+      if (!q){
+        box.innerHTML = '<p class="ask-none">اكتب سؤالك أولًا — مثال: «إمتى أغسل إيدي بالماء والصابون؟»</p>';
+        return;
+      }
+      var tokens = q.split(" ").filter(function(t){ return t.length >= 2 && !STOP[t]; });
+      if (!tokens.length) tokens = q.split(" ").filter(function(t){ return t.length >= 2; });
+      var scored = askIndex.map(function(item){
+        var score = 0;
+        tokens.forEach(function(t){
+          if (item.ntitle.indexOf(t) > -1) score += 6;
+          var pos = item.nbody.indexOf(t);
+          var hits = 0;
+          while (pos > -1 && hits < 4){ score += 1; hits++; pos = item.nbody.indexOf(t, pos + t.length); }
+        });
+        if (tokens.length > 1 && item.ntitle.indexOf(q) > -1) score += 10;
+        return { item: item, score: score };
+      }).filter(function(r){ return r.score > 0; })
+        .sort(function(a, b){ return b.score - a.score; })
+        .slice(0, 2);
+      if (!scored.length){
+        box.innerHTML = '<p class="ask-none">لم نجد مقالًا مطابقًا لسؤالك بعد — جرّب كلمات أبسط مثل: حمى، أوتوكلاف، تطعيمات، سكري… أو تصفّح قسم المقالات.</p>';
+        return;
+      }
+      scored.forEach(function(r, ri){
+        var a = document.createElement("a");
+        a.className = "ask-hit";
+        a.href = "#" + r.item.id;
+        var tag = document.createElement("span");
+        tag.className = "ask-hit-tag";
+        tag.textContent = ri === 0 ? "أقرب مقال لسؤالك" : "مقال آخر ذو صلة";
+        var b = document.createElement("b");
+        b.textContent = r.item.title;
+        var full = document.getElementById(r.item.id);
+        var bodyText = full ? (full.textContent || "").replace(/\s+/g, " ").trim() : "";
+        var p = document.createElement("p");
+        p.textContent = bodyText.slice(0, 220) + "… اضغط لقراءة المقال كاملًا.";
+        a.appendChild(tag); a.appendChild(b); a.appendChild(p);
+        box.appendChild(a);
+      });
+    });
+
+    /* ---------- 4) نشرة مجتمع واتساب ---------- */
+    document.getElementById("waNewsletterForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var input = document.getElementById("waNewsletterEmail");
+      var msg = document.getElementById("waNewsletterMsg");
+      var email = input.value.trim();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+        msg.textContent = "من فضلك اكتب بريدًا إلكترونيًا صحيحًا.";
+        msg.className = "form-msg err";
+        input.focus();
+        return;
+      }
+      var subject = encodeURIComponent("اشتراك في نشرة Elinfection اليومية");
+      var body = encodeURIComponent("أرغب في الاشتراك في نشرة Elinfection واستلام المقال اليومي الجديد والكتب الجديدة على بريدي: " + email);
+      msg.textContent = "هيتفتح تطبيق البريد عندك دلوقتي — ابعت الرسالة الجاهزة وهيوصلك كل جديد.";
+      msg.className = "form-msg ok";
+      window.location.href = "mailto:ziadsalem176@gmail.com?subject=" + subject + "&body=" + body;
+    });
+    </script>
+    <script>
+    "use strict";
+    /* ============================================================
+       النسخة الإنجليزية: تبديل عربي / English لواجهة الموقع كاملة
+       — عناوين المقالات والكتب مترجمة، والمحتوى العربي يبقى كما هو
+       مع ملخص إنجليزي لكل مقال.
+       ============================================================ */
+    var I18N = {
+      "تنبيه طوارئ:": "Emergency alert:",
+      "في حالة طارئة أو أعراض خطيرة، اتصل بالإسعاف فورًا على": "In an emergency or with serious symptoms, call an ambulance immediately on",
+      "في مصر أو توجّه لأقرب مستشفى — لا تنتظر قراءة المقالات.": "in Egypt or go to the nearest hospital — do not wait to read articles.",
+      "مقالات": "",
+      "الطبية التوعوية": "Medical Awareness Articles",
+      "معرفة موثوقة في مكافحة العدوى والصحة العامة": "Trusted knowledge in infection control and public health",
+      "مقالات عربية واضحة في مكافحة العدوى والتعقيم والوقاية من الأمراض المعدية، والأمراض المزمنة وعلامات الخطر والإسعافات الأولية والتغذية وصحة الأم والطفل — مبنية على إرشادات منظمة الصحة العالمية ومراكز مكافحة الأمراض، وبقلم Ziad Salem.": "Clear Arabic articles on infection control, sterilization, prevention of infectious diseases, chronic diseases, danger signs, first aid, nutrition, and mother & child health — based on WHO and CDC guidelines, written by Ziad Salem. Article content stays in Arabic, with an English summary for every article.",
+      "اقرأ المقالات": "Read the articles",
+      "أسئلة شائعة": "Frequently Asked Questions",
+      "الوضع الفاتح": "Light mode",
+      "الوضع الليلي": "Dark mode",
+      "خط أكبر للقراءة": "Larger reading font",
+      "آخر تحديثات الأمراض": "Latest Disease Updates",
+      "أرقام رسمية من CDC وWHO — تُحدّث مع كل مقال جديد": "Official figures from CDC & WHO — updated with every new article",
+      "الإنفلونزا الموسمية — الولايات المتحدة": "Seasonal Flu — United States",
+      "الحصبة — الولايات المتحدة": "Measles — United States",
+      "إيبولا بونديبوجيو — الكونغو الديمقراطية": "Bundibugyo Ebola — DR Congo",
+      "حتى 1 ديسمبر 2026 — CDC · اقرأ المقال": "As of Dec 1, 2026 — CDC · Read the article",
+      "حتى 24 نوفمبر 2026 — CDC · اقرأ المقال": "As of Nov 24, 2026 — CDC · Read the article",
+      "حتى 17 نوفمبر 2026 — WHO · اقرأ المقال": "As of Nov 17, 2026 — WHO · Read the article",
+      "مقالات Elinfection": "Elinfection Articles",
+      "مقالات طبية توعوية في مكافحة العدوى والأمراض المعدية والصحة العامة وآخر تحديثات الأمراض حول العالم، بمصادر موثوقة مذكورة أسفل المقالات التي تستند إلى تقارير رسمية. ابحث أو صفِّ حسب التصنيف، واضغط على أي مقال لفتحه في صفحته الخاصة.": "Medical awareness articles on infection control, infectious diseases, public health, and the latest disease updates worldwide, with trusted sources cited under articles based on official reports. Search or filter by category, and tap any article to open its own page.",
+      "إشعارات المقالات الجديدة": "New article notifications",
+      "فعّل الإشعارات ويوصلك تنبيه عند نشر أي مقال جديد.": "Enable notifications and get alerted whenever a new article is published.",
+      "تفعيل الإشعارات": "Enable notifications",
+      "صاحب الموقع:": "Site owner:",
+      "مؤسس وصاحب موقع Elinfection — وكاتب المقالات المنشورة في هذا القسم.": "Founder and owner of Elinfection — and the author of the articles in this section.",
+      "المزيد عن Ziad Salem": "More about Ziad Salem",
+      "الكل": "All",
+      "أخبار وتحديثات الأمراض": "Disease News & Updates",
+      "مكافحة العدوى": "Infection Control",
+      "الأمراض المعدية": "Infectious Diseases",
+      "التطعيمات": "Vaccines",
+      "سلامة الغذاء": "Food Safety",
+      "الأمراض المزمنة": "Chronic Diseases",
+      "صحة الأسرة والطفل": "Family & Child Health",
+      "صحة الأم والطفل": "Mother & Child Health",
+      "إسعافات وعلامات خطر": "First Aid & Danger Signs",
+      "صحة عامة ونمط حياة": "General Health & Lifestyle",
+      "آخر تحديثات الأمراض المعدية": "Latest Infectious Disease Updates",
+      "التغذية ونمط الحياة": "Nutrition & Lifestyle",
+      "الصحة النفسية": "Mental Health",
+      "الأعراض الشائعة": "Common Symptoms",
+      "صحة الفم والأسنان": "Oral & Dental Health",
+      "جسم الإنسان ثلاثي الأبعاد — استكشف بالعضو": "The Human Body in 3D — Explore by Organ",
+      "مجسّم تفاعلي تقدر تلفّه بإصبعك أو بالماوس. اضغط على أي عضو مضيء — الرئة، القلب، الجلد، الجهاز الهضمي — أو اختره من الأزرار، وستظهر لك مقالات Elinfection المرتبطة به.": "An interactive model you can rotate with your finger or mouse. Tap any glowing organ — lungs, heart, skin, digestive system — or choose it from the buttons, and its Elinfection articles will appear.",
+      "اسحب للتدوير · اضغط على عضو مضيء لعرض مقالاته": "Drag to rotate · Tap a glowing organ to see its articles",
+      "الرئة والتنفس": "Lungs & Breathing",
+      "القلب والدورة الدموية": "Heart & Circulation",
+      "الجلد والجروح": "Skin & Wounds",
+      "الجهاز الهضمي": "Digestive System",
+      "اختر عضوًا لاستكشاف مقالاته": "Choose an organ to explore its articles",
+      "اضغط على أحد الأعضاء المضيئة في المجسّم أو على زر من الأزرار، وستظهر هنا المقالات المرتبطة به من مقالات الموقع الحالية.": "Tap one of the glowing organs in the model or one of the buttons, and the related articles from the site will appear here.",
+      "عن صاحب الموقع": "About the Site Owner",
+      "— مؤسس Elinfection وكاتب مقالاته": "— Founder of Elinfection and its article author",
+      "Ziad Salem هو صاحب ومؤسس موقع Elinfection وكاتب كل المقالات المنشورة فيه. يعمل مدرّبًا في مكافحة العدوى والإسعافات الأولية، وهو مؤسس «مؤسسة علوم الصحة للرعاية الصحية» في الجيزة، التي تقدم كورسات طبية معتمدة للعاملين في المجال الصحي والمهتمين.": "Ziad Salem is the owner and founder of Elinfection and the author of all its articles. He works as a trainer in infection control and first aid, and founded the Health Sciences Foundation for Healthcare in Giza, which offers accredited medical courses for healthcare workers and interested learners.",
+      "هدف الموقع أن تصل المعلومة الطبية الموثوقة — من منظمة الصحة العالمية ومراكز مكافحة الأمراض — إلى القارئ العربي بلغة واضحة وبسيطة، مع ذكر المصدر وتاريخ النشر والتحديث أسفل كل مقال.": "The site's goal is to bring trusted medical information — from the WHO and CDC — to Arabic readers in clear, simple language, with the source and publication/update dates cited under every article.",
+      "مقالًا توعويًا": "awareness articles",
+      "مصادر": "Sources:",
+      "مقال جديد": "A new article",
+      "يوميًا": "daily",
+      "تصفح المقالات": "Browse articles",
+      "الكورسات والخدمات": "Courses & Services",
+      "كورسات طبية من «مؤسسة علوم الصحة للرعاية الصحية» — شهادات معتمدة من مديرية التضامن الاجتماعي وشهادات CME أمريكية برقم مسلسل قابل للتحقق، مع بطاقة عضوية. للحجز والاستفسار تواصل على واتساب": "Medical courses by the Health Sciences Foundation for Healthcare — certificates accredited by the Directorate of Social Solidarity and US CME certificates with a verifiable serial number, plus a membership card. For booking and inquiries, contact us on WhatsApp",
+      "الإسعافات الأولية": "First Aid",
+      "أساسيات مكافحة العدوى داخل المنشآت الصحية: نظافة الأيدي، الاحتياطات القياسية، التعقيم والتطهير، وإدارة النفايات الطبية.": "Infection control fundamentals inside healthcare facilities: hand hygiene, standard precautions, sterilization & disinfection, and medical waste management.",
+      "التعامل الصحيح مع الحالات الطارئة: الجلطات، الاختناق، الحروق، والإنعاش القلبي الرئوي حتى وصول الإسعاف.": "Correct handling of emergencies: heart attacks, choking, burns, and CPR until the ambulance arrives.",
+      "التغذية العلاجية": "Clinical Nutrition",
+      "أسس التغذية العلاجية لأهم الحالات المرضية وكيفية بناء خطط غذائية عملية وآمنة.": "Foundations of clinical nutrition for major conditions and how to build practical, safe meal plans.",
+      "التحاليل الطبية": "Medical Laboratory Tests",
+      "قراءة وفهم التحاليل الطبية الشائعة وربط نتائجها بالحالة الصحية بشكل عملي.": "Reading and understanding common lab tests and linking their results to health status, practically.",
+      "الإصابات والتأهيل": "Injuries & Rehabilitation",
+      "التعامل مع الإصابات الشائعة وبرامج التأهيل والمتابعة بعد الإصابة أو الجراحة.": "Handling common injuries, rehabilitation programs, and follow-up after injury or surgery.",
+      "التعامل مع كبار السن": "Elderly Care",
+      "رعاية كبار السن: الاحتياجات الصحية اليومية، الوقاية من المضاعفات، والتعامل الآمن داخل المنزل والمنشأة.": "Elderly care: daily health needs, complication prevention, and safe handling at home and in facilities.",
+      "باقات الكورسات": "Course Bundles",
+      "باقة مجمعة من الكورسات بسعر موحّد — اسأل عن تفاصيل الباقة الحالية والكورسات اللي تشملها قبل الحجز.": "A bundle of courses at one price — ask about the current bundle details and included courses before booking.",
+      "احجز على واتساب": "Book on WhatsApp",
+      "جنيه": "EGP",
+      "النشرة البريدية وتحميلات مجانية": "Newsletter & Free Downloads",
+      "خمسة كتب كاملة من تأليف Ziad Salem للتحميل المباشر بصيغة PDF — وسيب إيميلك وهيوصلك المقال اليومي الجديد.": "Five complete books by Ziad Salem for direct PDF download — leave your email and receive the new daily article.",
+      "الإسعافات الأولية بالصور": "First Aid in Pictures",
+      "دليل مكافحة العدوى للممارسين الصحيين": "Infection Control Guide for Healthcare Practitioners",
+      "الأمراض المعدية الشائعة والوقاية منها": "Common Infectious Diseases and Their Prevention",
+      "صحة الأسرة والتطعيمات": "Family Health and Vaccines",
+      "تأليف:": "By:",
+      "تحميل الكتاب PDF": "Download the Book (PDF)",
+      "اختبر نفسك — 10 أسئلة واحصل على شهادة": "Quiz yourself — 10 questions & earn a certificate",
+      "28 صفحة": "28 pages", "723 صفحة": "723 pages", "25 صفحة": "25 pages", "27 صفحة": "27 pages", "23 صفحة": "23 pages",
+      "دليل عملي مصوّر خطوة بخطوة لإنقاذ الحياة في الدقائق الأولى قبل وصول الإسعاف: ماذا تفعل بهدوء وترتيب صحيح عند توقف القلب أو الاختناق أو النزيف أو الحروق — بصور توضيحية واضحة تصلح للبيت والمدرسة ومكان العمل، وبلغة عربية بسيطة يفهمها أي شخص.": "A practical, illustrated step-by-step guide to saving lives in the first minutes before the ambulance arrives: what to do calmly and in the right order for cardiac arrest, choking, bleeding, or burns — with clear illustrations for home, school, and workplace, in simple Arabic anyone can understand.",
+      "كتاب Ziad Salem الكامل في مكافحة العدوى داخل المستشفيات والمنشآت الطبية: 23 فصلًا بلغة عربية مبسطة تشرح سلسلة العدوى ونظافة اليدين والتعقيم وإدارة النفايات والترصد والتعرض للدم — مع بنك أسئلة من 200 سؤال ومفاتيح إجابة واختبارات لكل فصل.": "Ziad Salem's complete book on infection control in hospitals and healthcare facilities: 23 chapters in simplified Arabic covering the chain of infection, hand hygiene, sterilization, waste management, surveillance, and blood exposure — with a 200-question bank, answer keys, and a test per chapter.",
+      "دليل عملي بلغة عربية واضحة للممرضين والفنيين والأطباء وطلاب الكليات الصحية، يحوّل قواعد مكافحة العدوى من كلام نظري إلى خطوات يومية قابلة للتنفيذ داخل المستشفى والعيادة والمعمل، بأرقام وتركيزات موثقة من إرشادات WHO وCDC.": "A practical guide in clear Arabic for nurses, technicians, physicians, and health-college students, turning infection control rules into daily actionable steps in the hospital, clinic, and lab, with figures and concentrations documented from WHO and CDC guidelines.",
+      "أشهر الأمراض المعدية في مكان واحد وبخطوات عملية تصلح للبيت والمدرسة ومكان العمل: كيف ينتقل كل مرض، وما الأعراض التي تنبهك، وكيف تقي نفسك وأسرتك منه — مع فصلين كاملين بالأرقام عن عودة الحصبة وتفشي إيبولا بونديبوجيو.": "The most common infectious diseases in one place, with practical steps for home, school, and workplace: how each disease spreads, which symptoms should alert you, and how to protect yourself and your family — with two full chapters in figures on the return of measles and the Bundibugyo Ebola outbreak.",
+      "دليل الأسرة العملي لحماية صحة كل أفرادها: جدول تطعيمات الأطفال في مصر وتطعيمات الكبار، والتعامل الصحيح مع الإسهال والجفاف والحمى عند الأطفال، وفهم أرقام السكري والضغط والكولسترول — مع أساسيات الإسعافات الأولية وقت الطوارئ.": "The family's practical guide to protecting everyone's health: Egypt's child vaccination schedule and adult vaccines, correct handling of childhood diarrhea, dehydration, and fever, and understanding diabetes, blood pressure, and cholesterol numbers — plus first-aid basics for emergencies.",
+      "الإنعاش القلبي الرئوي CPR خطوة بخطوة": "CPR step by step",
+      "الاختناق ومناورة هايمليش للكبار والأطفال": "Choking and the Heimlich maneuver for adults and children",
+      "إيقاف النزيف والتعامل مع الجروح": "Stopping bleeding and wound care",
+      "الحروق والكسور والالتواءات": "Burns, fractures, and sprains",
+      "فقدان الوعي ووضع الإفاقة الآمن": "Loss of consciousness and the safe recovery position",
+      "التسمم واللدغات والنوبات وحالات الطوارئ": "Poisoning, bites, seizures, and emergencies",
+      "إسعافات الأطفال — مع اختبار ومفتاح إجابة وشهادة إتمام قراءة": "Children's first aid — with a quiz, answer key, and reading-completion certificate",
+      "سلسلة انتقال العدوى ونظافة اليدين": "The chain of infection and hand hygiene",
+      "التنظيف والتطهير والتعقيم — الأوتوكلاف ومؤشرات التعقيم": "Cleaning, disinfection & sterilization — the autoclave and sterilization indicators",
+      "الاحتياطات القياسية واحتياطات العزل": "Standard precautions and isolation precautions",
+      "العدوى المرتبطة بالرعاية الصحية والترصد الوبائي": "Healthcare-associated infections and epidemiological surveillance",
+      "التعرض للدم ووخز الإبر — والوقاية بعد التعرض": "Blood exposure and needlestick injuries — and post-exposure prophylaxis",
+      "إدارة النفايات الطبية وتنظيف البيئة": "Medical waste management and environmental cleaning",
+      "بنك أسئلة من 200 سؤال مع مفاتيح الإجابة": "A 200-question bank with answer keys",
+      "نظافة الأيدي واللحظات الخمس": "Hand hygiene and the Five Moments",
+      "أشهر المطهرات وتركيزاتها": "The most common disinfectants and their concentrations",
+      "الاحتياطات القياسية واحتياطات العزل: تلامس ورذاذ وهوائي": "Standard & isolation precautions: contact, droplet, airborne",
+      "الترتيب الصحيح للبس وخلع معدات الوقاية الشخصية": "The correct order for donning and doffing PPE",
+      "العدوى المرتبطة بالرعاية الصحية ومقاومة المضادات الحيوية": "Healthcare-associated infections and antimicrobial resistance",
+      "التعامل مع النفايات الطبية — وماذا تفعل بعد وخز إبرة ملوثة؟": "Medical waste handling — and what to do after a needlestick injury?",
+      "الإنفلونزا ونزلات البرد وكوفيد-19": "Flu, the common cold, and COVID-19",
+      "التهاب الكبد B وC — طرق الانتقال والوقاية": "Hepatitis B & C — transmission and prevention",
+      "السل: كيف ينتقل وكيف نقي أنفسنا منه؟": "Tuberculosis: how it spreads and how we protect ourselves",
+      "الوقاية من التسمم الغذائي": "Preventing food poisoning",
+      "الحصبة — عودة المرض وآخر الأرقام": "Measles — the disease's return and the latest figures",
+      "إيبولا بونديبوجيو — آخر تحديثات منظمة الصحة العالمية": "Bundibugyo Ebola — latest WHO updates",
+      "متى تحتاج مضادًا حيويًا ومتى لا يفيد؟ وكيف تقوي مناعتك؟": "When do you need an antibiotic — and how do you strengthen immunity?",
+      "لماذا التطعيمات مهمة وكيف تحمي المجتمع؟": "Why vaccines matter and how they protect the community",
+      "جدول تطعيمات الأطفال في مصر": "Egypt's child vaccination schedule",
+      "تطعيمات الكبار والعاملين الصحيين": "Adult and healthcare-worker vaccines",
+      "الإسهال والجفاف عند الأطفال — ومتى تكون الحمى خطيرة؟": "Childhood diarrhea & dehydration — and when is fever dangerous?",
+      "السكري وضغط الدم والكولسترول: الأرقام الطبيعية والتحكم فيها": "Diabetes, blood pressure & cholesterol: normal numbers and control",
+      "الإسعافات الأولية الأساسية": "Basic first aid",
+      "التغذية السليمة لتقوية المناعة وقائمة متابعة صحة الأسرة": "Healthy nutrition for immunity and a family health checklist",
+      "تحميلات إضافية مجانية": "More Free Downloads",
+      "ملفات سريعة جاهزة للطباعة — سيب إيميلك ويبدأ التحميل فورًا.": "Quick print-ready files — leave your email and the download starts instantly.",
+      "النشرة البريدية اليومية": "The Daily Newsletter",
+      "اشترك ويوصلك مقال Elinfection الجديد على بريدك كل يوم — مع آخر تحديثات الأمراض حول العالم.": "Subscribe and receive Elinfection's new article in your inbox every day — with the latest disease updates worldwide.",
+      "اشترك مجانًا": "Subscribe free",
+      "بوستر نظافة الأيدي — PDF": "Hand Hygiene Poster — PDF",
+      "بوستر جاهز للطباعة والتعليق في العيادات وأقسام المستشفى: اللحظات الخمس لنظافة الأيدي وخطوات الغسل الصحيحة.": "A print-ready poster for clinics and hospital wards: the Five Moments for hand hygiene and correct washing steps.",
+      "جدول تطعيمات الأطفال في مصر — PDF": "Egypt Children Vaccination Schedule — PDF",
+      "الجدول الوطني للتطعيمات الإجبارية من الولادة حتى 18 شهرًا، في صفحة واحدة جاهزة للطباعة والمتابعة.": "The national mandatory vaccination schedule from birth to 18 months, on one print-ready page for follow-up.",
+      "تحميل مجاني": "Free download",
+      "فيديوهات قصيرة من المقالات": "Short Videos from the Articles",
+      "مقاطع قصيرة عمودية بأهم معلومات مقالات Elinfection — اختر مقطعًا واضغط تشغيل، وشاركه مع من يهمه الأمر.": "Short vertical clips with the key points of Elinfection articles — pick a clip, press play, and share it with anyone who needs it.",
+      "شارك المقطع": "Share this clip",
+      "فيسبوك": "Facebook",
+      "تيك توك Elinfection": "Elinfection on TikTok",
+      "واتساب": "WhatsApp",
+      "انشر المقطع على فيسبوك من الزر، أو افتح حسابنا على تيك توك لمتابعة المقاطع أولًا بأول.": "Share the clip on Facebook with the button, or open our TikTok account to catch new clips first.",
+      "مجتمع Elinfection": "Elinfection Community",
+      "انضم لمجتمع Elinfection ويوصلك كل جديد أولًا بأول — على واتساب أو على بريدك الإلكتروني.": "Join the Elinfection community and get everything new first — on WhatsApp or by email.",
+      "قناة Elinfection على واتساب": "Elinfection WhatsApp Channel",
+      "قناة واتساب الرسمية للموقع — اشترك فيها وهيوصلك على موبايلك:": "The site's official WhatsApp channel — subscribe and receive on your phone:",
+      "المقال الطبي اليومي الجديد فور نشره على الموقع.": "The new daily medical article as soon as it is published.",
+      "الكتب الجديدة وروابط تحميلها أول ما تنزل.": "New books and their download links the moment they are released.",
+      "آخر تحديثات الأمراض حول العالم والفيديوهات القصيرة الجديدة.": "The latest disease updates worldwide and new short videos.",
+      "انضم لقناة واتساب الآن": "Join the WhatsApp Channel Now",
+      "لو تفضّل الإيميل: اشترك في نشرة Elinfection البريدية وهيوصلك المقال اليومي الجديد وكل كتاب جديد على بريدك مباشرة.": "Prefer email? Subscribe to the Elinfection newsletter and get the new daily article and every new book straight to your inbox.",
+      "اشترك في النشرة": "Subscribe to the newsletter",
+      "إجابات سريعة عن أكثر الأسئلة تكرارًا في الطب والصحة العامة ومكافحة العدوى.": "Quick answers to the most common questions in medicine, public health, and infection control.",
+      "اسأل Elinfection — بحث ذكي في مقالات الموقع": "Ask Elinfection — Smart Search in the Site's Articles",
+      "اكتب سؤالك أو كلمة مفتاحية، وهنبحث في مقالات الموقع الـ43 ونعرض لك أقرب مقال أو مقالين لإجابتك — البحث داخل محتوى الموقع فقط.": "Type your question or a keyword, and we will search the site's 43 articles and show you the closest one or two — searching only within this site's own content.",
+      "ابحث في المقالات": "Search the articles",
+      "ما هو مرض السكري وما أعراضه وكيف أقي نفسي منه؟": "What is diabetes, what are its symptoms, and how can I prevent it?",
+      "ما هي اللحظات الخمس لنظافة الأيدي؟": "What are the Five Moments for hand hygiene?",
+      "ما هو ضغط الدم الطبيعي وكيف أتحكم في الضغط المرتفع؟": "What is normal blood pressure and how do I control high blood pressure?",
+      "ما هي مقاومة المضادات الحيوية ولماذا هي خطيرة؟": "What is antimicrobial resistance and why is it dangerous?",
+      "لماذا التطعيمات مهمة وكيف تحمي المجتمع؟": "Why are vaccines important and how do they protect the community?",
+      "متى تكون الحمى خطيرة وتستدعي الذهاب للطبيب؟": "When is fever dangerous and a reason to see a doctor?",
+      "تنبيه طبي مهم": "Important Medical Notice",
+      "Elinfection منصة توعية صحية: المعلومات المقدمة تعليمية عامة مبنية على إرشادات منظمة الصحة العالمية (WHO) ومراكز السيطرة على الأمراض والوقاية منها (CDC)، وهي ليست تشخيصًا ولا وصفة علاج. لو عندك أعراض أو حالة صحية محددة، راجع الطبيب المختص — وفي الطوارئ توجّه لأقرب مستشفى أو اتصل بالإسعاف 123.": "Elinfection is a health-awareness platform: the information provided is general education based on WHO and CDC guidelines, and is not a diagnosis or a prescription. If you have symptoms or a specific condition, consult a specialist — and in emergencies go to the nearest hospital or call 123.",
+      "مقالات طبية توعوية في مكافحة العدوى والصحة العامة — معرفة طبية موثوقة بالعربي.": "Medical awareness articles on infection control and public health — trusted medical knowledge in Arabic.",
+      "تابعنا": "Follow us",
+      "Elinfection على فيسبوك": "Elinfection on Facebook",
+      "Elinfection على تيك توك": "Elinfection on TikTok",
+      "عودة لكل المقالات": "Back to all articles",
+      "موسم الإنفلونزا المبكر 2026–2027: نشاط متزايد والذروة متوقعة في ديسمبر أو مطلع يناير": "Early Flu Season 2026–2027: Rising Activity, Peak Expected in December or Early January",
+      "الحصبة تعود: أمريكا تفقد وضع القضاء على المرض بعد 26 عاماً — وأكثر من 6,000 إصابة في 2026": "Measles Is Back: The US Loses Elimination Status After 26 Years — Over 6,000 Cases in 2026",
+      "إيبولا بونديبوجيو: آخر تحديثات منظمة الصحة العالمية — نوفمبر 2026": "Bundibugyo Ebola: Latest WHO Updates — November 2026",
+      "ما هي مكافحة العدوى ولماذا هي مهمة؟": "What Is Infection Control and Why Does It Matter?",
+      "ما الفرق بين التنظيف والتطهير والتعقيم؟": "What Is the Difference Between Cleaning, Disinfection and Sterilization?",
+      "كيف يعمل الأوتوكلاف وما هي مؤشرات التعقيم؟": "How Does an Autoclave Work and What Are Sterilization Indicators?",
+      "ما هي الاحتياطات القياسية في مكافحة العدوى؟": "What Are Standard Precautions in Infection Control?",
+      "ما هي أنواع احتياطات العزل (تلامس، رذاذ، هوائي)؟": "What Are the Types of Isolation Precautions (Contact, Droplet, Airborne)?",
+      "ما هو الترتيب الصحيح للبس وخلع معدات الوقاية الشخصية؟": "What Is the Correct Order for Putting On and Removing PPE?",
+      "ما هي العدوى المرتبطة بالرعاية الصحية وأنواعها؟": "What Are Healthcare-Associated Infections and Their Types?",
+      "متى أحتاج مضادًا حيويًا ومتى لا يفيد؟": "When Do I Need an Antibiotic — and When Won't It Help?",
+      "كيف يتم التعامل مع النفايات الطبية وفصلها؟": "How Are Medical Wastes Handled and Segregated?",
+      "ماذا أفعل بعد وخز إبرة ملوثة؟": "What Should I Do After a Needlestick Injury?",
+      "ما هي أشهر المطهرات وتركيزاتها الصحيحة؟": "What Are the Most Common Disinfectants and Their Correct Concentrations?",
+      "كيف أقي نفسي من الإنفلونزا ونزلات البرد؟": "How Do I Protect Myself from Flu and the Common Cold?",
+      "ما هي طرق الوقاية من كوفيد-19؟": "What Are the Ways to Prevent COVID-19?",
+      "كيف ينتقل التهاب الكبد B وC وكيف أقي نفسي؟": "How Are Hepatitis B and C Transmitted, and How Can I Protect Myself?",
+      "ما هو السل (الدرن) وكيف ينتقل وكيف نقي أنفسنا منه؟": "What Is Tuberculosis (TB), How Does It Spread, and How Do We Prevent It?",
+      "كيف أقي نفسي وأسرتي من التسمم الغذائي؟": "How Do I Protect Myself and My Family from Food Poisoning?",
+      "كيف أتعامل مع الإسهال والجفاف عند الأطفال؟": "How Do I Manage Diarrhea and Dehydration in Children?",
+      "ما هي علامات التهاب جرح العملية الجراحية؟": "What Are the Signs of Surgical Wound Infection?",
+      "كيف أقوي مناعتي ضد العدوى؟": "How Can I Strengthen My Immunity Against Infection?",
+      "متى أغسل يدي بالماء والصابون ومتى يكفي المعقم الكحولي؟": "When Should I Wash with Soap and Water, and When Is Alcohol Sanitizer Enough?",
+      "ما هو مرض السكري وما أعراضه وكيف أقي نفسي منه؟": "What Is Diabetes, What Are Its Symptoms, and How Can I Prevent It?",
+      "ما هو الكولسترول وما أخطاره وكيف أخفضه؟": "What Is Cholesterol, What Are Its Risks, and How Can I Lower It?",
+      "ما هي الأنيميا (فقر الدم) وأعراضها وأسبابها؟": "What Is Anemia, Its Symptoms and Causes?",
+      "ما هو الربو وكيف أتعامل مع نوباته؟": "What Is Asthma and How Do I Handle Its Attacks?",
+      "ما هي علامات الجلطة القلبية وماذا أفعل فورًا؟": "What Are the Signs of a Heart Attack and What Should I Do Immediately?",
+      "ما هي علامات السكتة الدماغية وكيف أتصرف بسرعة؟": "What Are the Signs of a Stroke and How Do I Act Fast?",
+      "ما هي الإسعافات الأولية للحروق؟": "What Is First Aid for Burns?",
+      "ماذا أفعل لو شخص شرق واختنق بجسم غريب؟": "What Do I Do If Someone Chokes on a Foreign Object?",
+      "متى يكون الصداع خطيرًا ويحتاج فحصًا فوريًا؟": "When Is a Headache Serious and Needs Urgent Evaluation?",
+      "كيف أستخدم المسكنات بأمان (باراسيتامول وإيبوبروفين)؟": "How Do I Use Painkillers Safely (Paracetamol and Ibuprofen)?",
+      "ما هي أساسيات التغذية الصحية اليومية؟": "What Are the Basics of Healthy Daily Nutrition?",
+      "ما هي أهم نصائح متابعة الحمل وعلامات الخطر؟": "What Are the Key Pregnancy Follow-Up Tips and Danger Signs?",
+      "ما الفرق بين القلق الطبيعي والاكتئاب ومتى أطلب مساعدة؟": "What Is the Difference Between Normal Anxiety and Depression, and When Should I Seek Help?",
+      "كيف أتعامل مع آلام أسفل الظهر وأقي نفسي منها؟": "How Do I Manage Lower Back Pain and Prevent It?",
+      "كيف أحافظ على صحة أسناني وأمنع التسوس؟": "How Do I Keep My Teeth Healthy and Prevent Cavities?"
+    };
+    var EN_SUMMARIES = {
+      "article-flu-season": "CDC reports an early 2026–2027 flu season in the US: at least 4.6 million illnesses, 61,000 hospitalizations and 3,400 deaths so far, with the peak expected in December or early January.",
+      "article-measles": "The US has lost measles elimination status after 26 years, with more than 6,000 confirmed cases and 9 deaths across 47 states in 2026 — vaccination remains the key protection.",
+      "article-ebola": "WHO's November 2026 update on the Bundibugyo Ebola outbreak in DR Congo: 11,613 cases, 5,678 deaths and 3,148 recoveries, and how the virus spreads and is contained.",
+      "article-def": "Infection control is the set of practices that stop germs spreading in healthcare settings — protecting patients, staff and visitors alike.",
+      "article-hands": "WHO's Five Moments for hand hygiene: before touching a patient, before a clean procedure, after body-fluid exposure, after touching a patient, and after touching the patient's surroundings.",
+      "article-clean_vs": "Cleaning removes dirt, disinfection reduces germs to a safe level, and sterilization destroys all microbes including spores — each has its place.",
+      "article-autoclave": "The autoclave sterilizes with pressurized steam, commonly at 121°C, and chemical, physical and biological indicators confirm each cycle worked.",
+      "article-standard": "Standard precautions apply to every patient at all times: hand hygiene, PPE when exposure is expected, safe injections and respiratory etiquette.",
+      "article-isolation": "Contact, droplet and airborne precautions add targeted barriers on top of standard precautions, depending on how each infection spreads.",
+      "article-ppe": "Don PPE in order — gown, mask, eye protection, gloves — and remove gloves first when doffing, with hand hygiene at every key step.",
+      "article-hai": "Healthcare-associated infections appear 48 hours or more after admission — urinary, surgical-site, bloodstream and lung infections are the main types.",
+      "article-amr": "Antimicrobial resistance lets bacteria survive antibiotics, making infections harder or impossible to treat; misuse of antibiotics is the main driver.",
+      "article-antibiotics_use": "Antibiotics treat bacterial infections only — they do not help colds or flu, and taking them needlessly fuels resistance.",
+      "article-waste": "Medical waste is segregated by type and colour-coded bags: sharps go into puncture-proof safety boxes, infectious waste is treated before disposal.",
+      "article-needle": "After a needlestick: wash the site with soap and water immediately, report it, and get assessed for post-exposure prophylaxis without delay.",
+      "article-disinfectants": "Common disinfectants — alcohol, chlorine compounds, hydrogen peroxide and others — work only at their correct concentrations and contact times.",
+      "article-flu": "Prevent flu and colds with the yearly flu vaccine, hand hygiene, cough etiquette, good ventilation, and staying home while ill.",
+      "article-covid": "COVID-19 spreads mainly through droplets and air indoors: vaccination, ventilation, masks in crowded closed spaces and isolation when ill are the core protections.",
+      "article-hepatitis": "Hepatitis B and C spread through blood and body fluids — vaccination (for B), safe injections and avoiding shared sharp tools protect you.",
+      "article-tb": "Tuberculosis spreads through the air when a patient coughs; ventilation, masks, early diagnosis and completing treatment stop its spread.",
+      "article-food": "Prevent food poisoning by separating raw from cooked food, cooking thoroughly, chilling promptly, and keeping hands and surfaces clean.",
+      "article-vaccines": "Vaccines train the immune system before exposure, and herd immunity protects those who cannot be vaccinated — one of public health's greatest successes.",
+      "article-diarrhea": "Childhood diarrhea is managed first with oral rehydration solution; watch for dehydration signs like little urine, dry mouth and tearless crying.",
+      "article-fever": "Fever is a sign, not a disease — but in infants under 3 months, with breathing difficulty, stiff neck, rash or drowsiness, it needs urgent medical care.",
+      "article-ssi": "Surgical wound infection signs: increasing pain, redness, swelling, warmth, pus or fever after surgery — report them early.",
+      "article-immunity": "Strengthen immunity with balanced nutrition, enough sleep, exercise, vaccinations and not smoking — there are no magic shortcuts.",
+      "article-disinfect_hands_when": "Use soap and water when hands are visibly dirty or after caring for patients with infectious diarrhea; alcohol rub suffices otherwise.",
+      "article-diabetes": "Diabetes is chronic high blood sugar: thirst, frequent urination and slow healing are warning signs, and diagnosis is by blood tests only.",
+      "article-hypertension": "Normal blood pressure is below 120/80; high blood pressure is a silent killer controlled by less salt, activity, weight control and regular medication.",
+      "article-cholesterol": "High LDL cholesterol silently damages arteries; diet, exercise and medication when needed lower heart attack and stroke risk.",
+      "article-anemia": "Anemia means low hemoglobin — fatigue, pallor and breathlessness are common signs, and iron deficiency is the most frequent cause.",
+      "article-asthma": "Asthma narrows the airways causing wheeze and breathlessness; knowing triggers and using inhalers correctly keeps attacks under control.",
+      "article-heart_attack": "Heart attack signs: chest pain or pressure, pain spreading to the arm or jaw, sweating and breathlessness — call 123 immediately.",
+      "article-stroke": "Act FAST: Face drooping, Arm weakness, Speech difficulty, Time to call 123 — every minute saves brain cells.",
+      "article-burns": "Cool a burn under running water for 10–20 minutes, cover it loosely, and never apply toothpaste or ice directly.",
+      "article-choking": "For a choking adult who cannot speak or cough: back blows and abdominal thrusts (Heimlich) — and call for help.",
+      "article-headache": "Most headaches are benign, but a sudden worst-ever headache, or one with fever, stiff neck, weakness or vision changes, needs urgent care.",
+      "article-painkillers": "Use paracetamol and ibuprofen at the right doses and intervals, and never exceed the maximum daily dose — especially with liver or kidney disease.",
+      "article-nutrition": "Healthy daily nutrition: half your plate vegetables and fruit, whole grains, enough protein, less salt, sugar and processed food, and plenty of water.",
+      "article-pregnancy": "Regular pregnancy follow-up, folic acid, and knowing danger signs — bleeding, severe headache, swelling, reduced baby movement — keep mother and baby safe.",
+      "article-mental": "Normal anxiety passes; depression persists for weeks with low mood and loss of interest — seeking professional help is a strength, not a weakness.",
+      "article-backpain": "Most lower back pain improves with movement and posture correction; numbness, weakness or bladder changes need prompt medical review.",
+      "article-dental": "Brush twice daily with fluoride toothpaste, floss, cut sugary snacks, and visit the dentist regularly to prevent cavities and gum disease."
+    };
+    var lang = "ar";
+    var swappedNodes = [];
+    var PLACEHOLDERS = {
+      "articleSearch": ["ابحث في المقالات… مثال: أوتوكلاف، حصبة، سكري، تطعيمات", "Search articles… e.g. autoclave, measles, diabetes, vaccines"],
+      "askInput": ["مثال: إمتى الحمى عند الأطفال تبقى خطيرة؟", "e.g. When is fever in children dangerous?"],
+      "newsletterEmail": ["بريدك الإلكتروني", "Your email address"],
+      "waNewsletterEmail": ["بريدك الإلكتروني", "Your email address"]
+    };
+    function skipSubtree(el){
+      if (!el || el.nodeType !== 1) return false;
+      if (el.closest("#articleStore .article-body, #articleStore .article-source, #articleStore .article-note, #articleStore .article-edu-note, #vscenes, #quizOverlay, #askResults, .en-summary, script, style")) return true;
+      return false;
+    }
+    function collectTextNodes(){
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node){
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (skipSubtree(node.parentElement)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      var n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      return nodes;
+    }
+    function applyLang(next){
+      lang = next;
+      var html = document.documentElement;
+      if (next === "ar"){
+        swappedNodes.forEach(function(rec){ rec.node.nodeValue = rec.orig; });
+        swappedNodes = [];
+        html.setAttribute("lang", "ar");
+        html.setAttribute("dir", "rtl");
+        document.title = "Elinfection — مقالات طبية توعوية";
+      } else {
+        collectTextNodes().forEach(function(node){
+          var raw = node.nodeValue;
+          var core = raw.trim();
+          if (Object.prototype.hasOwnProperty.call(I18N, core)){
+            swappedNodes.push({ node: node, orig: raw });
+            node.nodeValue = raw.replace(core, I18N[core]);
+          }
+        });
+        html.setAttribute("lang", "en");
+        html.setAttribute("dir", "ltr");
+        document.title = "Elinfection — Medical Awareness Articles";
+      }
+      Object.keys(PLACEHOLDERS).forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.setAttribute("placeholder", PLACEHOLDERS[id][next === "en" ? 1 : 0]);
+      });
+      document.getElementById("langLabel").textContent = next === "en" ? "العربية" : "English";
+      document.getElementById("langToggle").setAttribute("aria-pressed", next === "en" ? "true" : "false");
+      Array.prototype.forEach.call(document.querySelectorAll(".en-summary"), function(el){
+        el.hidden = next !== "en";
+      });
+      syncArticleBanner();
+    }
+    /* ملخص إنجليزي داخل كل كارت مقال */
+    Array.prototype.forEach.call(document.querySelectorAll(".art-card"), function(card){
+      var id = card.getAttribute("data-id");
+      var body = card.querySelector(".art-card-body");
+      if (!body || !EN_SUMMARIES[id]) return;
+      var s = document.createElement("span");
+      s.className = "en-summary";
+      s.hidden = true;
+      var b = document.createElement("b");
+      b.textContent = "ENGLISH SUMMARY";
+      s.appendChild(b);
+      s.appendChild(document.createTextNode(EN_SUMMARIES[id]));
+      body.appendChild(s);
+    });
+    /* ملخص إنجليزي أعلى صفحة المقال عند فتحه في الوضع الإنجليزي */
+    function syncArticleBanner(){
+      var slot = document.getElementById("articleSlot");
+      if (!slot) return;
+      var art = slot.querySelector("article");
+      Array.prototype.forEach.call(slot.querySelectorAll(".article-en-banner"), function(el){ el.parentNode.removeChild(el); });
+      if (lang !== "en" || !art || !EN_SUMMARIES[art.id]) return;
+      var banner = document.createElement("div");
+      banner.className = "article-en-banner";
+      var b = document.createElement("b");
+      b.textContent = "English summary — the full article below remains in Arabic";
+      banner.appendChild(b);
+      banner.appendChild(document.createTextNode(EN_SUMMARIES[art.id]));
+      art.insertBefore(banner, art.firstChild);
+    }
+    window.addEventListener("hashchange", function(){ window.setTimeout(syncArticleBanner, 60); });
+    document.getElementById("langToggle").addEventListener("click", function(){
+      applyLang(lang === "ar" ? "en" : "ar");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     </script>
   </body>
 </html>
