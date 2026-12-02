@@ -1291,6 +1291,110 @@
         .vscene{ transition:none; } .quiz-progress i{ transition:none; } .ask-hit{ transition:none; }
       }
 
+      /* ============================================================
+         تظبيط التنسيق العام: خطوط ومسافات أوسع، تباين أوضح،
+         كروت متساوية الطول، مسافات موبايل أكبر، وهيدر مرتّب
+         (تنسيق فقط — بدون أي تغيير في المحتوى أو التصميم 3D)
+         ============================================================ */
+      /* ===== 2) الألوان والتباين: تفتيح النصوص الفاتحة على الغامق ===== */
+      :root{
+        --muted:#c6dcee;
+        --muted-2:#a3bfd6;
+      }
+      .art-card-meta{ color:#cfe2f2; }
+      .en-summary{ color:#c6dcee; }
+      .vtitle span, .vaudio-state{ color:#cfe4f5; }
+      .vscene p{ color:#e2f1fc; }
+      .book-author{ color:#a3bfd6; }
+
+      /* ===== 1) الخطوط والمسافات: تباعد أسطر أوسع وعناوين أكبر ===== */
+      body{ line-height:1.85; }
+      .article-body{ line-height:2.05; padding-top:24px; }
+      .article-body p{ margin:0 0 18px; }
+      .article-body li{ margin-bottom:8px; line-height:2; }
+      .article-body h4{ margin:26px 0 10px; }
+      .article-head{ padding-top:28px; }
+      .article-head h3{ font-size:clamp(1.45rem, 3.8vw, 1.95rem); line-height:1.6; margin-bottom:12px; }
+      .kb-article .article-head h3{ font-size:clamp(1.3rem, 3.2vw, 1.65rem); }
+      .art-card-title{ font-size:1.18rem; line-height:1.7; }
+      .section-title{ font-size:1.5rem; margin-bottom:10px; }
+      .section-sub{ line-height:1.95; margin-bottom:26px; }
+      section.block{ margin-top:68px; }
+      main{ padding-top:40px; }
+      .hero h1{ margin-top:36px; }
+      .updates-strip{ margin-top:38px; padding:22px; }
+      .updates-head{ margin-bottom:16px; }
+      details .ans{ line-height:2; }
+      details .ans p{ margin-bottom:10px; }
+      .about-info p, .wa-card p, .wa-news-card p{ line-height:1.95; }
+      .disclaimer{ margin-top:64px; }
+      footer{ margin-top:56px; }
+
+      /* ===== 3) كروت المقالات: طول موحّد وصور غلاف متساوية ===== */
+      .cards-grid{ align-items:stretch; gap:20px; }
+      .art-card{ height:100%; display:flex; flex-direction:column; }
+      .art-card-link{ flex:1; }
+      .art-card-img{ flex:0 0 auto; height:190px; aspect-ratio:auto; }
+      .art-card-body{ gap:10px; padding:18px 18px 20px; }
+      .art-card-title{ min-height:calc(1.18rem * 1.7 * 3); }
+      .courses-grid, .books-grid, .dl-grid{ align-items:stretch; }
+      .course-card, .book-card, .dl-card{ height:100%; }
+
+      /* ===== 5) الهيدر: تجميع أوضح ومسافات متساوية بين الأزرار ===== */
+      .read-tools{
+        margin:24px auto 0; max-width:660px; padding:10px; gap:12px;
+        align-items:stretch; justify-content:center;
+        border:1px solid var(--line-soft); border-radius:999px;
+        background:rgba(8,29,51,.45);
+        box-shadow:inset 0 1px 0 rgba(190,240,255,.08), 0 10px 24px rgba(1,10,22,.3);
+      }
+      html[data-theme="light"] .read-tools{ background:rgba(255,255,255,.65); }
+      .read-tools .tool-btn{
+        flex:1 1 0; justify-content:center; min-width:150px; min-height:44px;
+        padding:9px 14px; white-space:nowrap;
+      }
+      .hero-cta{ gap:14px; margin-top:26px; }
+      .browse-tools{ margin:26px 0 20px; }
+      .chips{ gap:10px; margin-top:16px; }
+      .results-count{ margin-top:14px; }
+
+      /* ===== 4) الموبايل: مسافات أكبر بين الأزرار والعناصر ===== */
+      @media (max-width: 760px){
+        .video-layout{ gap:26px; }
+        .vside{ gap:18px; }
+        .vclip-list{ gap:14px; }
+        .vclip{ padding:15px; }
+        .vshare{ padding:20px; }
+        .vshare-btns{ gap:12px; }
+        .vshare-btns .share-btn{ flex:1 1 44%; justify-content:center; min-height:46px; padding:10px 14px; }
+        .vplayer-ui{ gap:14px; padding:16px; }
+        .vui-main{ gap:14px; }
+        .wa-community{ gap:20px; }
+      }
+      @media (max-width: 560px){
+        section.block{ margin-top:56px; }
+        .read-tools{ border-radius:22px; padding:12px; gap:12px; }
+        .read-tools .tool-btn{ flex:1 1 42%; min-width:0; white-space:normal; text-align:center; }
+        .hero-cta{ gap:14px; }
+        .chips{ gap:10px; }
+        .cards-grid, .courses-grid, .books-grid, .dl-grid{ gap:20px; }
+        .art-card-img{ height:180px; }
+        .share-bar{ gap:12px; padding-top:18px; }
+        .share-btn{ min-height:44px; padding:9px 18px; }
+        .faq{ gap:14px; }
+        .updates-grid{ gap:14px; }
+        .organ-btns{ gap:12px; }
+        .about-actions, .about-stats, .cert-actions, .notify-actions{ gap:12px; }
+        .mail-form, .ask-form, .cert-form{ gap:12px; }
+        .quiz-opts{ gap:12px; }
+        footer .social-links{ gap:12px; }
+        .owner-bar, .notify-bar{ gap:16px; padding:16px; }
+        .related-grid{ gap:14px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .read-tools .tool-btn{ transition:none; }
+      }
+
     </style>
   </head>
   <body>
