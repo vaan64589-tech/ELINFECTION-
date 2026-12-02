@@ -1124,6 +1124,11 @@
             <span class="updates-note">أرقام رسمية من CDC وWHO — تُحدّث مع كل مقال جديد</span>
           </div>
           <div class="updates-grid">
+            <a class="update-item" href="#article-flu-season">
+              <span class="update-name">الإنفلونزا الموسمية — الولايات المتحدة</span>
+              <span class="update-nums"><b>4.6 مليون</b> إصابة · <b>61,000</b> دخول مستشفى · <b>3,400</b> وفاة</span>
+              <span class="update-src">حتى 1 ديسمبر 2026 — CDC · اقرأ المقال</span>
+            </a>
             <a class="update-item" href="#article-measles">
               <span class="update-name">الحصبة — الولايات المتحدة</span>
               <span class="update-nums"><b>6,039</b> حالة مؤكدة · <b>9</b> وفيات · <b>47</b> ولاية</span>
@@ -1169,8 +1174,8 @@
               <input type="search" id="articleSearch" placeholder="ابحث في المقالات… مثال: أوتوكلاف، حصبة، سكري، تطعيمات" aria-label="بحث في مقالات Elinfection" />
             </div>
             <div class="chips" role="group" aria-label="تصفية المقالات حسب التصنيف">
-              <button type="button" class="chip is-active" data-filter="all">الكل <span class="chip-n">42</span></button>
-              <button type="button" class="chip" data-filter="news">أخبار وتحديثات الأمراض <span class="chip-n">2</span></button>
+              <button type="button" class="chip is-active" data-filter="all">الكل <span class="chip-n">43</span></button>
+              <button type="button" class="chip" data-filter="news">أخبار وتحديثات الأمراض <span class="chip-n">3</span></button>
               <button type="button" class="chip" data-filter="infection">مكافحة العدوى <span class="chip-n">16</span></button>
               <button type="button" class="chip" data-filter="infectious">الأمراض المعدية <span class="chip-n">4</span></button>
               <button type="button" class="chip" data-filter="vaccines">التطعيمات <span class="chip-n">1</span></button>
@@ -1180,10 +1185,20 @@
               <button type="button" class="chip" data-filter="firstaid">إسعافات وعلامات خطر <span class="chip-n">4</span></button>
               <button type="button" class="chip" data-filter="general">صحة عامة ونمط حياة <span class="chip-n">6</span></button>
             </div>
-            <p class="results-count" id="resultsCount" aria-live="polite">عرض 42 من 42 مقالًا</p>
+            <p class="results-count" id="resultsCount" aria-live="polite">عرض 43 من 43 مقالًا</p>
           </div>
 
           <div class="cards-grid" id="cardsGrid">
+          <article class="art-card" data-group="news" data-id="article-flu-season">
+            <a class="art-card-link" href="#article-flu-season" aria-label="قراءة مقال: موسم الإنفلونزا المبكر 2026–2027: نشاط متزايد والذروة متوقعة في ديسمبر أو مطلع يناير">
+              <span class="art-card-img"><span class="fimg fimg-img-infectious" aria-hidden="true"></span></span>
+              <span class="art-card-body">
+                <span class="art-card-cat">آخر تحديثات الأمراض المعدية</span>
+                <span class="art-card-title">موسم الإنفلونزا المبكر 2026–2027: نشاط متزايد والذروة متوقعة في ديسمبر أو مطلع يناير</span>
+                <span class="art-card-meta"><span>2 ديسمبر 2026</span><span class="dot" aria-hidden="true">·</span><span>قراءة 3 دقائق</span><span class="dot" aria-hidden="true">·</span><span class="ltr">Ziad Salem</span></span>
+              </span>
+            </a>
+          </article>
           <article class="art-card" data-group="news" data-id="article-measles">
             <a class="art-card-link" href="#article-measles" aria-label="قراءة مقال: الحصبة تعود: أمريكا تفقد وضع القضاء على المرض بعد 26 عاماً — وأكثر من 6,000 إصابة في 2026">
               <span class="art-card-img"><span class="fimg fimg-img-measles" aria-hidden="true"></span></span>
@@ -1648,7 +1663,7 @@
               <p>Ziad Salem هو صاحب ومؤسس موقع Elinfection وكاتب كل المقالات المنشورة فيه. يعمل مدرّبًا في مكافحة العدوى والإسعافات الأولية، وهو مؤسس «مؤسسة علوم الصحة للرعاية الصحية» في الجيزة، التي تقدم كورسات طبية معتمدة للعاملين في المجال الصحي والمهتمين.</p>
               <p>هدف الموقع أن تصل المعلومة الطبية الموثوقة — من منظمة الصحة العالمية ومراكز مكافحة الأمراض — إلى القارئ العربي بلغة واضحة وبسيطة، مع ذكر المصدر وتاريخ النشر والتحديث أسفل كل مقال.</p>
               <div class="about-stats">
-                <span class="about-stat"><b>42</b> مقالًا توعويًا</span>
+                <span class="about-stat"><b>43</b> مقالًا توعويًا</span>
                 <span class="about-stat">مصادر <b>WHO</b> و<b>CDC</b></span>
                 <span class="about-stat">مقال جديد <b>يوميًا</b></span>
               </div>
@@ -1960,6 +1975,57 @@
     </div>
 
     <div id="articleStore" hidden>
+          <article class="article-card" id="article-flu-season">
+            <figure class="article-hero-img"><span class="fimg fimg-img-infectious article-hero-bg" role="img" aria-label="رسم توضيحي لمقال: موسم الإنفلونزا المبكر 2026–2027: نشاط متزايد والذروة متوقعة في ديسمبر أو مطلع يناير"></span></figure>
+            <div class="article-head">
+              <span class="article-kicker">آخر تحديثات الأمراض المعدية</span>
+              <h3>موسم الإنفلونزا المبكر 2026–2027: نشاط متزايد والذروة متوقعة في ديسمبر أو مطلع يناير</h3>
+              <div class="article-meta">
+                <span>كاتب المقال: <b class="ltr">Ziad Salem</b></span>
+                <span>صاحب الموقع: <b class="ltr">Ziad Salem</b></span>
+                <span>تاريخ النشر: <b>2 ديسمبر 2026</b></span>
+                <span>التصنيف: <b>أمراض معدية · الصحة العامة · التطعيمات</b></span>
+              <span>آخر تحديث: <b>2 ديسمبر 2026</b></span>
+              </div>
+            </div>
+
+            <div class="article-body">
+              <p>تشهد الولايات المتحدة موسم إنفلونزا مبكراً هذا العام، إذ أعلنت المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC) في تحديثها بتاريخ 30 نوفمبر 2026 أن نشاط الإنفلونزا الموسمية يواصل الارتفاع في أجزاء كثيرة من البلاد، وأن مستوى أمراض الجهاز التنفسي الحادة التي تدفع الناس لطلب الرعاية الصحية وصل إلى مستوى "معتدل" على المستوى الوطني لأول مرة هذا الموسم.</p>
+
+              <p>وتقدّر CDC أن الإنفلونزا تسببت حتى الآن هذا الموسم في ما لا يقل عن <strong>4.6 مليون إصابة</strong>، و<strong>61,000 حالة دخول إلى المستشفى</strong>، و<strong>3,400 وفاة</strong> (تقديرات أولية محدثة في 1 ديسمبر 2026). وبلغ معدل دخول المستشفيات بسبب الإنفلونزا <strong>4.2 لكل 100,000 شخص</strong> في الأسبوع المنتهي في 21 نوفمبر، مقابل 0.7 فقط في الأسبوع نفسه من العام الماضي — أي أن الموسم الحالي يسير قبل موعده المعتاد بنحو أسبوع إلى ثلاثة أسابيع. أما فيروسا كوفيد-19 والفيروس المخلوي التنفسي (RSV) فنشاطهما منخفض حتى الآن على المستوى الوطني، لكن حالات دخولهما إلى المستشفيات آخذة في الارتفاع أيضاً.</p>
+
+              <p>السلالة السائدة هذا الموسم هي الإنفلونزا A من نوع H1N1، إذ شكّلت <strong>96.4%</strong> من فيروسات الإنفلونزا A التي فحصتها CDC في الأسبوع المنتهي في 14 نوفمبر 2026. وتتوقع CDC في توقعاتها المنشورة في 23 نوفمبر 2026 أن تبلغ ذروة الموسم في ديسمبر أو مطلع يناير، مع احتمال موجة ثانية لاحقة من الإنفلونزا B قد تطيل الضغط على المستشفيات حتى أواخر الشتاء.</p>
+
+              <h4>كيف تحمي نفسك وعائلتك؟</h4>
+              <ul>
+                <li>احصل على لقاح الإنفلونزا السنوي؛ فهو أفضل وسيلة للوقاية من المضاعفات الشديدة، وما زال الوقت مناسباً لأخذه قبل الذروة.</li>
+                <li>اغسل يديك بانتظام بالماء والصابون، وتجنب لمس الوجه، وهَوِّ الأماكن المغلقة.</li>
+                <li>ابقَ في المنزل عند المرض، وتجنب مخالطة كبار السن وأصحاب الأمراض المزمنة أثناء الأعراض.</li>
+                <li>ارتَدِ كمامة في الأماكن المزدحمة سيئة التهوية، خاصة إذا كنت من الفئات الأكثر عرضة للخطر.</li>
+                <li>اطلب الرعاية الطبية مبكراً عند ظهور أعراض شديدة، خاصة لكبار السن والأطفال الصغار والحوامل وأصحاب الأمراض المزمنة.</li>
+              </ul>
+
+              <p><strong>علامات تستدعي العناية الطارئة:</strong> صعوبة أو ضيق في التنفس، ألم أو ضغط مستمر في الصدر، حمى مرتفعة لا تستجيب للعلاج، دوخة أو ارتباك، أو تحسّن ثم انتكاسة مفاجئة. في مصر، اتصل بالإسعاف على الرقم 123 عند ظهور أي من هذه العلامات.</p>
+            </div>
+
+            <p class="article-note"><strong>تنبيه:</strong> المعلومات الواردة في هذا المقال للتوعية العامة فقط وليست بديلاً عن استشارة الطبيب أو التشخيص والعلاج الطبي.</p>
+
+            <div class="article-source">
+              <div class="src-title">المصدر: المراكز الأمريكية لمكافحة الأمراض والوقاية منها (CDC) — قناة بيانات أمراض الجهاز التنفسي، تحديث 30 نوفمبر 2026، وصفحة تقديرات عبء الإنفلونزا، تحديث 1 ديسمبر 2026</div>
+              <ul>
+                <li><a href="https://www.cdc.gov/respiratory-viruses/data/index.html" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/respiratory-viruses/data/index.html</a></li>
+                <li><a href="https://www.cdc.gov/flu-burden/php/data-vis/" target="_blank" rel="noopener noreferrer">https://www.cdc.gov/flu-burden/php/data-vis/</a></li>
+              </ul>
+            </div>
+          <div class="share-bar">
+              <span class="share-label">شارك المقال:</span>
+              <a class="share-btn wa" href="https://wa.me/?text=%D9%85%D9%88%D8%B3%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7%20%D8%A7%D9%84%D9%85%D8%A8%D9%83%D8%B1%202026%E2%80%932027%3A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%85%D8%AA%D8%B2%D8%A7%D9%8A%D8%AF%20%D9%88%D8%A7%D9%84%D8%B0%D8%B1%D9%88%D8%A9%20%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9%20%D9%81%D9%8A%20%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1%20%D8%A3%D9%88%20%D9%85%D8%B7%D9%84%D8%B9%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%20%E2%80%94%20Elinfection%0Ahttps%3A//elinfection.vercel.app/%23article-flu-season" target="_blank" rel="noopener noreferrer" aria-label="مشاركة المقال على واتساب"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>واتساب</a>
+              <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//elinfection.vercel.app/%23article-flu-season" target="_blank" rel="noopener noreferrer" aria-label="مشاركة المقال على فيسبوك"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>فيسبوك</a>
+              <a class="share-btn tg" href="https://t.me/share/url?url=https%3A//elinfection.vercel.app/%23article-flu-season&text=%D9%85%D9%88%D8%B3%D9%85%20%D8%A7%D9%84%D8%A5%D9%86%D9%81%D9%84%D9%88%D9%86%D8%B2%D8%A7%20%D8%A7%D9%84%D9%85%D8%A8%D9%83%D8%B1%202026%E2%80%932027%3A%20%D9%86%D8%B4%D8%A7%D8%B7%20%D9%85%D8%AA%D8%B2%D8%A7%D9%8A%D8%AF%20%D9%88%D8%A7%D9%84%D8%B0%D8%B1%D9%88%D8%A9%20%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9%20%D9%81%D9%8A%20%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1%20%D8%A3%D9%88%20%D9%85%D8%B7%D9%84%D8%B9%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%20%E2%80%94%20Elinfection" target="_blank" rel="noopener noreferrer" aria-label="مشاركة المقال على تيليجرام"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.31l-.38 4.24c.55 0 .79-.24 1.08-.53l2.6-2.48 5.38 3.94c.99.55 1.69.26 1.95-.91L22.9 4.6c.31-1.42-.51-1.98-1.48-1.63L2.4 10.6c-1.4.55-1.38 1.33-.24 1.68l4.86 1.52L18.3 6.6c.53-.35 1.01-.16.62.19L9.04 15.31z"/></svg>تيليجرام</a>
+            </div>
+            <div class="related"><h4>مقالات ذات صلة</h4><div class="related-grid"><a class="related-card" href="#article-measles"><span class="fimg fimg-img-measles related-img" aria-hidden="true"></span><span class="related-card-t">الحصبة تعود: أمريكا تفقد وضع القضاء على المرض بعد 26 عاماً — وأكثر من 6,000 إصابة في 2026</span><span class="related-card-m">1 ديسمبر 2026 · قراءة 2 دقائق</span></a><a class="related-card" href="#article-ebola"><span class="fimg fimg-img-ebola related-img" aria-hidden="true"></span><span class="related-card-t">إيبولا بونديبوجيو: آخر تحديثات منظمة الصحة العالمية — نوفمبر 2026</span><span class="related-card-m">30 نوفمبر 2026 · قراءة 1 دقيقة</span></a><a class="related-card" href="#article-flu"><span class="fimg fimg-img-infectious related-img" aria-hidden="true"></span><span class="related-card-t">كيف أقي نفسي من الإنفلونزا ونزلات البرد؟</span><span class="related-card-m">1 ديسمبر 2026 · قراءة 1 دقيقة</span></a></div></div>
+          </article>
+
           <article class="article-card" id="article-measles">
             <figure class="article-hero-img"><span class="fimg fimg-img-measles article-hero-bg" role="img" aria-label="رسم توضيحي لمقال: الحصبة تعود: أمريكا تفقد وضع القضاء على المرض بعد 26 عاماً — وأكثر من 6,000 إصابة في 2026"></span></figure>
             <div class="article-head">
@@ -3100,8 +3166,8 @@
     "use strict";
     /* ============ إشعارات المقالات الجديدة ============ */
     var LATEST_ARTICLE = {
-      id: "measles-usa-2026-12-01",
-      title: "الحصبة تعود: أمريكا تفقد وضع القضاء على المرض بعد 26 عاماً — وأكثر من 6,000 إصابة في 2026"
+      id: "flu-season-usa-2026-12-02",
+      title: "موسم الإنفلونزا المبكر 2026–2027: نشاط متزايد والذروة متوقعة في ديسمبر أو مطلع يناير"
     };
     var NOTIFY_DISMISS_KEY = "elinfection-notify-dismissed-at";
     var NOTIFY_SEEN_KEY = "elinfection-last-seen-article";
