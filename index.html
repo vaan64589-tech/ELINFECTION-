@@ -442,6 +442,17 @@
       .about-info{ flex:1; min-width:0; }
       .about-info h3{ margin:0 0 8px; font-size:1.25rem; line-height:1.6; }
       .about-info p{ margin:0 0 10px; color:var(--muted); font-weight:300; }
+      .about-bio{ list-style:none; margin:12px 0 4px; padding:0; display:grid; gap:8px; }
+      .about-bio li{
+        position:relative; padding:9px 38px 9px 14px; color:var(--muted); font-weight:300; line-height:1.8;
+        background:var(--panel); border:1px solid var(--line); border-radius:12px;
+      }
+      .about-bio li::before{
+        content:""; position:absolute; top:50%; inset-inline-start:13px; transform:translateY(-50%);
+        width:9px; height:9px; border-radius:50%;
+        background:linear-gradient(140deg, var(--teal), var(--cyan-deep));
+        box-shadow:0 0 0 4px rgba(47,230,176,.14);
+      }
       .about-stats{ display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px; }
       .about-stat{
         border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:5px 15px; font-size:.9rem;
@@ -1343,7 +1354,7 @@
             <span class="avatar" aria-hidden="true">ZS</span>
             <div class="owner-info">
               <b>صاحب الموقع: <span dir="ltr">Ziad Salem</span></b>
-              <span>مؤسس وصاحب موقع Elinfection — وكاتب المقالات المنشورة في هذا القسم.</span>
+              <span>مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية — وصاحب موقع Elinfection وكاتب المقالات المنشورة في هذا القسم.</span>
             </div>
             <span class="owner-tag">Elinfection</span>
             <a class="btn btn-ghost" href="#about" style="min-height:40px;padding:7px 16px;font-size:.92rem">المزيد عن Ziad Salem</a>
@@ -1840,8 +1851,18 @@
           <div class="about-card">
             <span class="avatar avatar-lg" aria-hidden="true">ZS</span>
             <div class="about-info">
-              <h3><span dir="ltr">Ziad Salem</span> — مؤسس Elinfection وكاتب مقالاته</h3>
-              <p>Ziad Salem هو صاحب ومؤسس موقع Elinfection وكاتب كل المقالات المنشورة فيه. يعمل مدرّبًا في مكافحة العدوى والإسعافات الأولية، وهو مؤسس «مؤسسة علوم الصحة للرعاية الصحية» في الجيزة، التي تقدم كورسات طبية معتمدة للعاملين في المجال الصحي والمهتمين.</p>
+              <h3><span dir="ltr">Ziad Salem</span> — مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية</h3>
+              <p>Ziad Salem هو صاحب موقع Elinfection وكاتب كل المقالات المنشورة فيه، ويعمل مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية.</p>
+              <ul class="about-bio">
+                <li>مراقب صحي متخصص في مكافحة العدوى وترصد الأوبئة.</li>
+                <li>حاصل على دبلومة مكافحة العدوى.</li>
+                <li>حاصل على دبلومة جودة.</li>
+                <li>حاصل على أكثر من 20 دورة في مجال مكافحة العدوى والغذاء والإسعافات الأولية وأمراض المناعة والسرطان والتعامل مع الحالات الطارئة.</li>
+                <li>محاضر مكافحة العدوى بنقابة المهن الطبية بالجيزة.</li>
+                <li>متدرب سابق بمستشفى مجدي يعقوب للقلب.</li>
+                <li>صاحب قنوات Elinfection على سوشيال ميديا.</li>
+                <li>صاحب كتاب Elinfection.</li>
+              </ul>
               <p>هدف الموقع أن تصل المعلومة الطبية الموثوقة — من منظمة الصحة العالمية ومراكز مكافحة الأمراض — إلى القارئ العربي بلغة واضحة وبسيطة، مع ذكر المصدر وتاريخ النشر والتحديث أسفل كل مقال.</p>
               <div class="about-stats">
                 <span class="about-stat"><b>43</b> مقالًا توعويًا</span>
@@ -4550,7 +4571,7 @@
       ctx.fillText("النتيجة: " + quizState.score + " من 10 · التاريخ: " + dateStr, 600, 640);
       ctx.font = "600 28px 'IBM Plex Sans Arabic', sans-serif";
       ctx.fillStyle = "#eaf6ff";
-      ctx.fillText("Ziad Salem — مؤسس Elinfection", 600, 735);
+      ctx.fillText("Ziad Salem — مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية", 600, 735);
       var preview = document.createElement("div");
       preview.className = "cert-preview";
       preview.appendChild(canvas);
@@ -4832,7 +4853,7 @@
       "فعّل الإشعارات ويوصلك تنبيه عند نشر أي مقال جديد.": "Enable notifications and get alerted whenever a new article is published.",
       "تفعيل الإشعارات": "Enable notifications",
       "صاحب الموقع:": "Site owner:",
-      "مؤسس وصاحب موقع Elinfection — وكاتب المقالات المنشورة في هذا القسم.": "Founder and owner of Elinfection — and the author of the articles in this section.",
+      "مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية — وصاحب موقع Elinfection وكاتب المقالات المنشورة في هذا القسم.": "Training Manager at the Health Sciences Foundation for Healthcare — owner of Elinfection and the author of the articles in this section.",
       "المزيد عن Ziad Salem": "More about Ziad Salem",
       "الكل": "All",
       "أخبار وتحديثات الأمراض": "Disease News & Updates",
@@ -4860,8 +4881,16 @@
       "اختر عضوًا لاستكشاف مقالاته": "Choose an organ to explore its articles",
       "اضغط على أحد الأعضاء المضيئة في المجسّم أو على زر من الأزرار، وستظهر هنا المقالات المرتبطة به من مقالات الموقع الحالية.": "Tap one of the glowing organs in the model or one of the buttons, and the related articles from the site will appear here.",
       "عن صاحب الموقع": "About the Site Owner",
-      "— مؤسس Elinfection وكاتب مقالاته": "— Founder of Elinfection and its article author",
-      "Ziad Salem هو صاحب ومؤسس موقع Elinfection وكاتب كل المقالات المنشورة فيه. يعمل مدرّبًا في مكافحة العدوى والإسعافات الأولية، وهو مؤسس «مؤسسة علوم الصحة للرعاية الصحية» في الجيزة، التي تقدم كورسات طبية معتمدة للعاملين في المجال الصحي والمهتمين.": "Ziad Salem is the owner and founder of Elinfection and the author of all its articles. He works as a trainer in infection control and first aid, and founded the Health Sciences Foundation for Healthcare in Giza, which offers accredited medical courses for healthcare workers and interested learners.",
+      "— مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية": "— Training Manager at the Health Sciences Foundation for Healthcare",
+      "Ziad Salem هو صاحب موقع Elinfection وكاتب كل المقالات المنشورة فيه، ويعمل مدير التدريب بمؤسسة علوم الصحة للرعاية الصحية.": "Ziad Salem is the owner of Elinfection and the author of all its articles, and he works as Training Manager at the Health Sciences Foundation for Healthcare.",
+      "مراقب صحي متخصص في مكافحة العدوى وترصد الأوبئة.": "A health inspector specialized in infection control and epidemiological surveillance.",
+      "حاصل على دبلومة مكافحة العدوى.": "Holds a diploma in infection control.",
+      "حاصل على دبلومة جودة.": "Holds a diploma in quality.",
+      "حاصل على أكثر من 20 دورة في مجال مكافحة العدوى والغذاء والإسعافات الأولية وأمراض المناعة والسرطان والتعامل مع الحالات الطارئة.": "Completed more than 20 courses in infection control, food safety, first aid, immune diseases, cancer, and emergency case management.",
+      "محاضر مكافحة العدوى بنقابة المهن الطبية بالجيزة.": "Infection control lecturer at the Medical Professions Syndicate in Giza.",
+      "متدرب سابق بمستشفى مجدي يعقوب للقلب.": "Former trainee at the Magdi Yacoub Heart Foundation hospital.",
+      "صاحب قنوات Elinfection على سوشيال ميديا.": "Owner of the Elinfection social media channels.",
+      "صاحب كتاب Elinfection.": "Author of the book Elinfection.",
       "هدف الموقع أن تصل المعلومة الطبية الموثوقة — من منظمة الصحة العالمية ومراكز مكافحة الأمراض — إلى القارئ العربي بلغة واضحة وبسيطة، مع ذكر المصدر وتاريخ النشر والتحديث أسفل كل مقال.": "The site's goal is to bring trusted medical information — from the WHO and CDC — to Arabic readers in clear, simple language, with the source and publication/update dates cited under every article.",
       "مقالًا توعويًا": "awareness articles",
       "مصادر": "Sources:",
