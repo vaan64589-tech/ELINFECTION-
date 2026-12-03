@@ -72,6 +72,11 @@
 - [Lower back pain: how to deal with it and prevent it](https://elinfection.vercel.app/articles/backpain.html)
 - [How to care for your teeth and prevent cavities](https://elinfection.vercel.app/articles/dental.html)
 
+
+## Articles — latest
+
+- [أول لقاح ضد إيبولا بونديبوجيو يبدأ اختبار الفعالية في الكونغو](https://elinfection.vercel.app/articles/ebola-vaccine.html)
+
 ## Follow Elinfection
 
 - [Facebook](https://www.facebook.com/profile.php?id=61588289920527)
