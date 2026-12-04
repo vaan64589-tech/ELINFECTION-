@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [حمى الضنك والشيكونغونيا وزيكا: منظمة الصحة العالمية تقيّم الخطر العالمي «متوسطاً» — ديسمبر 2026](https://elinfection.vercel.app/articles/arboviral-diseases.html)
 - [أول لقاح ضد إيبولا بونديبوجيو يبدأ اختبار الفعالية في الكونغو](https://elinfection.vercel.app/articles/ebola-vaccine.html)
 
 ## Follow Elinfection
