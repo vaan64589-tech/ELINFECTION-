@@ -1446,4 +1446,297 @@
         .ic-progress i{ transition:none; } .ic-box svg{ transition:none; } .ic-item{ transition:none; }
       }
 
+      /* ============================================================
+         UNSLOP — nine passes on the homepage (2026-12-04)
+         Direction: calm, exact, reassuring. World: a sterile room
+         on a night shift — cold white light, pale green paper.
+         Credit: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+         This block overrides the earlier layers; it is the last
+         <style> content, so equal-specificity rules win here.
+         ============================================================ */
+
+      /* ---- 2. Color: one tinted neutral ramp, one accent ---- */
+      :root{
+        --bg:#0b100e; --bg-2:#0f1713; --panel:#121c16; --panel-2:#16231b;
+        --line:rgba(232,242,235,.14); --line-soft:rgba(232,242,235,.08);
+        --cyan:#2fe6b0; --cyan-deep:#0d9488; --teal:#2fe6b0; --green:#34d399;
+        --accent:#2fe6b0; --accent-ink:#2fe6b0;
+        --ink:#edf3ee; --muted:#b7c8bc; --muted-2:#8ba393;
+        --danger:#e5484d; --amber:#e8b93e; --radius:16px;
+      }
+      html[data-theme="light"]{
+        --bg:#f3f6f3; --bg-2:#e8efe9; --panel:#ffffff; --panel-2:#f0f5f1;
+        --line:rgba(18,46,30,.18); --line-soft:rgba(18,46,30,.10);
+        --ink:#122019; --muted:#4c6053; --muted-2:#6e8274;
+        --accent:#2fe6b0; --accent-ink:#0b6e4f;
+        color-scheme:light;
+      }
+      body{ background:var(--bg); }
+      html[data-theme="light"] body{ background:var(--bg); }
+
+      /* ---- kill every glow, gradient surface, 3D bevel, text shadow ---- */
+      .btn, .btn-primary, .btn-ghost, .btn-wa, .chip, .tool-btn, .organ-btn, .share-btn,
+      .article-card, .art-card, .course-card, .dl-card, .book-card, .about-card, .owner-bar,
+      .notify-bar, .updates-strip, details, .organ-panel, .body-stage, .disclaimer, .no-results,
+      .update-item, .related-card, .organ-links a, .stat, .article-note, .notify-banner, .notify-toast,
+      .articles-divider::after, .section-title .tick, .book-icon, .notify-bar-ic, .notify-icon,
+      .article-kicker, .art-card-cat, .book-pages, .owner-tag, .about-stat, .bundle-tag, .avatar,
+      .owner-bar .avatar, .organ-btn .organ-dot, .book-chapters li::before, .about-bio li::before,
+      .search-box input, .mail-form input, .cert-form input, .ask-form input, .quiz-sheet, .quiz-opt,
+      .vclip, .ask-box, .wa-card, .wa-news-card, .ic-group, .ic-report, .ic-box, .cert-preview canvas,
+      .vplayer, .vaudio-btn, .vplay-btn, .notify-close, .quiz-close, .article-source a, .read-tools,
+      .vscene .vk, .ic-grade, .logo-frame
+      { box-shadow:none !important; }
+      .hero h1, .section-title, .updates-head h2, .dl-more-title, .organ-panel h3, .about-info h3,
+      .article-head h3, .art-card-title, .book-card h3, .course-card h3, .dl-card h3, .update-name,
+      .related h4, .related-card-t, .disclaimer h3, .notify-banner h3, footer .brandline,
+      .emergency-bar, .article-kicker, .art-card-cat, .book-pages, .owner-tag, .about-stat,
+      .avatar, .vscene h3
+      { text-shadow:none !important; }
+      .hero h1 .brand{ filter:none !important; }
+      /* floating layers keep one soft neutral shadow */
+      .notify-banner, .quiz-sheet, .notify-toast{ box-shadow:0 24px 64px rgba(0,0,0,.45) !important; }
+      html[data-theme="light"] .notify-banner, html[data-theme="light"] .quiz-sheet,
+      html[data-theme="light"] .notify-toast{ box-shadow:0 24px 64px rgba(20,80,120,.20) !important; }
+      .btn-primary, .btn-wa{ box-shadow:inset 0 1px 0 rgba(255,255,255,.25) !important; }
+
+      /* ---- gradients become solid surfaces ---- */
+      .btn-primary{ background:var(--accent); color:#04241a; }
+      .btn-primary:hover{ background:#4cf0bf; transform:none; }
+      .btn-ghost{ background:var(--panel-2); }
+      .btn-ghost:hover{ background:var(--panel); transform:none; }
+      .btn-wa{ background:#1faa55; }
+      .btn-wa:hover{ background:#178f47; transform:none; }
+      .chip.is-active{ background:var(--accent); color:#04241a; border-color:transparent; }
+      .notify-bar-btn{ background:var(--accent); color:#04241a; }
+      .article-card, .art-card, .course-card, .dl-card, .book-card, .about-card, .owner-bar,
+      .notify-bar, .organ-panel, .ic-group, .wa-news-card, .quiz-sheet, .vclip, .ask-box,
+      .wa-card, .ic-report, .body-stage{ background:var(--panel); }
+      .updates-strip{ background:var(--panel); border-color:rgba(229,72,77,.45); }
+      html[data-theme="light"] .updates-strip{ border-color:rgba(220,38,38,.40); }
+      .notify-banner{ background:var(--panel); }
+      .notify-toast{ background:#0d2b1f; }
+      .emergency-bar{ background:#7f1d1d; }
+      .vplayer{ background:#0a1410; }
+      .vaudio-btn{ background:var(--accent); color:#04241a; border-color:transparent; }
+      .vaudio-btn.is-playing{ background:var(--amber); color:#3a2703; border-color:transparent; }
+      .vplay-btn{ background:var(--accent); color:#04241a; }
+      .quiz-progress i, .ic-progress i{ background:var(--accent); }
+      .ic-item input:checked ~ .ic-box{ background:var(--accent); border-color:var(--accent); }
+      .avatar, .owner-bar .avatar{ background:var(--accent); color:#04241a; border:none; }
+      .about-bio li::before, .book-chapters li::before{ background:var(--accent); }
+      .organ-btn .organ-dot{ background:var(--oc,#2fe6b0); }
+      .section-title .tick, .book-icon, .notify-bar-ic, .notify-icon{ background:var(--panel-2); background-image:none; }
+      .article-kicker, .art-card-cat, .book-pages, .owner-tag, .about-stat{
+        background:rgba(47,230,176,.10); background-image:none; color:var(--accent-ink);
+      }
+      html[data-theme="light"] .article-kicker, html[data-theme="light"] .art-card-cat,
+      html[data-theme="light"] .book-pages, html[data-theme="light"] .owner-tag,
+      html[data-theme="light"] .about-stat{ background:rgba(11,110,79,.08); color:#0b6e4f; }
+      .bundle-tag{ background:var(--accent); color:#04241a; }
+      .articles-divider::after{ background:var(--line-soft); }
+      .book-card::before, .book-card::after{ display:none; }
+      .article-source a{ color:var(--accent-ink); }
+      html[data-theme="light"] .article-source a{ color:#0b6e4f; }
+      .update-src, .organ-links a .arr, .ask-hit .ask-hit-tag{ color:var(--accent-ink); }
+      html[data-theme="light"] .update-src, html[data-theme="light"] .organ-links a .arr,
+      html[data-theme="light"] .ask-hit .ask-hit-tag{ color:#0b6e4f; }
+      .article-edu-note strong, .ic-alldone, .quiz-feedback.ok, .form-msg.ok{ color:var(--accent-ink); }
+      html[data-theme="light"] .article-edu-note strong, html[data-theme="light"] .ic-alldone,
+      html[data-theme="light"] .quiz-feedback.ok, html[data-theme="light"] .form-msg.ok{ color:#0b6e4f; }
+      .tool-btn[aria-pressed="true"]{ border-color:var(--accent); color:var(--accent-ink); }
+      .en-summary b{ color:var(--accent-ink); }
+      html[data-theme="light"] .en-summary b{ color:#0b6e4f; }
+      .about-stat b{ color:var(--accent-ink); }
+      html[data-theme="light"] .about-stat b{ color:#0b6e4f; }
+      .stat.recovered .num{ color:var(--accent-ink); }
+      .art-card-meta a, .owner-info a{ color:var(--muted); text-decoration:none; }
+      .art-card-meta a:hover, .owner-info a:hover{ color:var(--ink); text-decoration:underline; }
+      /* author links are nested inside the card's outer <a> (invalid HTML), so the
+         parser moves them out of .art-card-meta — target them directly */
+      a[rel="author"]{ color:var(--muted); text-decoration:none; }
+      a[rel="author"]:hover{ color:var(--ink); text-decoration:underline; }
+      .wa-card{ border-color:rgba(47,230,176,.35); }
+
+      /* ---- 7. Details: nested radius hierarchy ---- */
+      .btn, .btn-wa, .tool-btn, .chip, .share-btn, .notify-bar-btn, .search-box input,
+      .mail-form input, .cert-form input, .ask-form input, .quiz-opt, .organ-btn, .ic-item,
+      .notify-close, .quiz-close, .article-source a, .en-summary, .article-en-banner{ border-radius:8px; }
+      .update-item, .ask-hit, .related-card, .organ-links a, .stat, details, .cmp-table,
+      .faq-plain .qa, .vclip, .ic-missed li, .about-bio li, .article-note{ border-radius:12px; }
+      .quiz-progress, .ic-progress{ border-radius:8px; }
+      .vsegs i{ border-radius:4px; }
+      .article-card, .art-card, .course-card, .dl-card, .book-card, .about-card, .owner-bar,
+      .notify-bar, .updates-strip, .organ-panel, .body-stage, .disclaimer, .no-results,
+      .ic-group, .ic-report, .wa-card, .wa-news-card, .ask-box, .quiz-sheet, .notify-banner,
+      .hero-photo img, .vplayer{ border-radius:16px; }
+      .notify-toast{ border-radius:12px; }
+      .article-kicker, .art-card-cat, .book-pages, .owner-tag, .about-stat, .bundle-tag,
+      .vaudio-chip, .vscene .vk, .ic-grade{ border-radius:6px; }
+
+      /* ---- 1. Spacing: 4px grid, no dead bands ---- */
+      body{ line-height:1.7; }
+      main{ padding:32px 0 8px; }
+      section.block{ margin-top:64px; }
+      #articles{ margin-top:8px; }
+      .section-title{ margin-bottom:8px; }
+      .section-sub{ margin-bottom:20px; line-height:1.7; }
+      .btn{ padding:12px 20px; gap:8px; }
+      .hero-cta{ gap:12px; }
+      .chips{ gap:8px; }
+      .cards-grid{ gap:20px; }
+      .art-card-body{ gap:8px; padding:20px; }
+      .art-card-img{ height:192px; }
+      .art-card-title{ min-height:0; }
+      .article-body{ line-height:1.7; padding-top:20px; }
+      .article-body p{ margin:0 0 14px; }
+      .article-body li{ margin-bottom:6px; line-height:1.7; }
+      .article-body h4{ margin:20px 0 8px; }
+      .article-head h3{ line-height:1.5; }
+      .about-info p, .wa-card p, .wa-news-card p{ line-height:1.7; }
+      details .ans{ line-height:1.7; }
+      .updates-strip{ margin-top:32px; padding:20px; }
+      .updates-head{ margin-bottom:16px; }
+      .updates-grid{ grid-template-columns:repeat(3, 1fr); }
+      .disclaimer{ margin-top:64px; }
+      footer{ margin-top:56px; }
+      .art-card-meta{ min-width:0; overflow-wrap:anywhere; }
+      .art-card-meta .ltr{ overflow-wrap:anywhere; }
+
+      /* ---- 6. Layout: asymmetric split hero; bundle spans the row ---- */
+      .hero{
+        display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center;
+        text-align:start; padding:64px 0 24px;
+      }
+      .hero-text{ min-width:0; }
+      .hero h1{
+        margin:0 0 12px; max-width:none;
+        font-size:clamp(1.9rem, 4.2vw, 2.9rem); font-weight:600; line-height:1.4;
+      }
+      .hero h1 .brand{
+        font-family:"Archivo", "IBM Plex Sans Arabic", sans-serif;
+        background:none; -webkit-background-clip:initial; background-clip:initial;
+        color:var(--accent); letter-spacing:0;
+      }
+      .hero p.lead{ margin:0 0 24px; max-width:56ch; color:var(--muted); font-size:1.05rem; font-weight:400; line-height:1.8; }
+      .hero-cta{ margin:0 0 24px; justify-content:flex-start; gap:12px; }
+      .read-tools{
+        margin:0; padding:0; max-width:none; gap:8px;
+        align-items:center; justify-content:flex-start;
+        border:none; background:none;
+      }
+      .read-tools .tool-btn{ flex:0 0 auto; min-width:0; }
+      .hero-photo{ margin:0; min-width:0; }
+      .hero-photo img{
+        display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover;
+        border:1px solid var(--line);
+      }
+      .hero-photo figcaption{ margin-top:8px; color:var(--muted-2); font-size:.85rem; }
+      .course-card.bundle{ grid-column:1 / -1; flex-direction:row; align-items:center; gap:24px; flex-wrap:wrap; }
+      .course-card.bundle .bundle-tag{ position:static; flex:0 0 auto; }
+      .bundle-main{ flex:1; min-width:240px; }
+      .bundle-main h3{ margin:0 0 4px; }
+      .bundle-main p{ margin:0; }
+      .course-card.bundle .course-foot{ flex:0 0 auto; }
+
+      /* ---- 5. Type: 400/500/600 only, no tracking on Arabic, RTL line heights ---- */
+      .hero h1, .section-title, .article-head h3, .kb-article .article-head h3, .art-card-title,
+      .book-card h3, .course-card h3, .dl-card h3, .update-name, .related h4, .disclaimer h3,
+      .notify-banner h3, .article-kicker, .art-card-cat, .book-pages, .owner-tag, .owner-bar .owner-tag, .about-stat,
+      .cmp-table thead th,
+      .article-source .src-title, .share-label, .related h4, .ask-hit b, .organ-panel h3,
+      .about-info h3, .dl-more-title, .updates-head h2, .quiz-head h3, .ic-group h3,
+      .wa-card h3, .wa-news-card h3, .vshare h3, .ask-box h3, .cert-actions .btn, .ic-missed-title,
+      .cmp-wrap h3, .faq-plain .qa h3, .article-en-banner b, .vtitle b
+      { font-weight:600; }
+      .emergency-bar .num, .owner-bar .avatar, .avatar, .stat .num, .course-price,
+      footer .brandline, .quiz-score .big, .ic-score .big, .vaudio-btn, .wa-perks li::before,
+      .article-body h4, .article-meta b, .owner-bar .owner-info b, .notify-bar-info b,
+      .about-stat b, .course-price small
+      { font-weight:600; }
+      .hero h1 .brand, .emergency-bar .num, footer .brandline, .en-summary b{ letter-spacing:0; }
+      .hero p.lead, .article-body, .section-sub, .article-meta, .art-card-meta, details .ans,
+      .faq-plain .qa p, .book-desc, .course-card p, .dl-card p, .wa-card p, .about-info p,
+      .vscene p, .article-note, .article-edu-note, .article-source, .notify-banner p,
+      .disclaimer p, .updates-note, .update-nums, .results-count, .owner-bar .owner-info span,
+      .notify-bar-info span, .book-author, .art-card-meta, .vtitle span, .vaudio-state,
+      .ic-group .ic-group-sub, .ic-item .ic-text small, .ic-missed p, .ask-hit p, .wa-perks li,
+      .about-bio li, .organ-panel .organ-desc, .wa-news-card p, .ask-box > p, .vclip span
+      { font-weight:400; }
+      .art-card-title{ line-height:1.6; }
+      .stat .num, .course-price, .update-nums b, .emergency-bar .num, .chip .chip-n,
+      .quiz-score .big, .ic-score .big, .art-card-meta .ltr, .article-meta .ltr,
+      .ic-progress-meta .ic-count b{ font-variant-numeric:tabular-nums; }
+
+      /* ---- 8. Visuals: neutral cover system per category (glyph + tint) ---- */
+      .fimg-img-infection-control{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M12%202l8%203v6c0%205-3.5%209-8%2011-4.5-2-8-6-8-11V5z%22%2F%3E%3Cpath%20d%3D%22M8.5%2012l2.5%202.5%204.5-5%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M12%202l8%203v6c0%205-3.5%209-8%2011-4.5-2-8-6-8-11V5z%22%2F%3E%3Cpath%20d%3D%22M8.5%2012l2.5%202.5%204.5-5%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(47,230,176,.14); }
+      .fimg-img-infectious{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M12%202v3M12%2019v3M2%2012h3M19%2012h3M4.9%204.9l2.1%202.1M17%2017l2.1%202.1M19.1%204.9L17%207M7%2017l-2.1%202.1%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M12%202v3M12%2019v3M2%2012h3M19%2012h3M4.9%204.9l2.1%202.1M17%2017l2.1%202.1M19.1%204.9L17%207M7%2017l-2.1%202.1%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(163,201,168,.14); }
+      .fimg-img-ebola{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M12%203s6%206.6%206%2011a6%206%200%201%201-12%200c0-4.4%206-11%206-11z%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M12%203s6%206.6%206%2011a6%206%200%201%201-12%200c0-4.4%206-11%206-11z%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(229,163,163,.14); }
+      .fimg-img-measles{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M10%204a2%202%200%201%201%204%200v9.3a4.5%204.5%200%201%201-4%200z%22%2F%3E%3Cpath%20d%3D%22M12%209v5%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M10%204a2%202%200%201%201%204%200v9.3a4.5%204.5%200%201%201-4%200z%22%2F%3E%3Cpath%20d%3D%22M12%209v5%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(232,193,90,.14); }
+      .fimg-img-food{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M5%2019C5%2011%2010%206%2019%205c-1%209-6%2014-14%2014z%22%2F%3E%3Cpath%20d%3D%22M5%2019c3-5%207-9%2011-11%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M5%2019C5%2011%2010%206%2019%205c-1%209-6%2014-14%2014z%22%2F%3E%3Cpath%20d%3D%22M5%2019c3-5%207-9%2011-11%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(217,192,138,.14); }
+      .fimg-img-vaccines{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M18%202l4%204%22%2F%3E%3Cpath%20d%3D%22M15%205l4%204%22%2F%3E%3Cpath%20d%3D%22M12%208l6%206%22%2F%3E%3Cpath%20d%3D%22M5%2015l5%205%22%2F%3E%3Cpath%20d%3D%22M2%2022l3-3%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M18%202l4%204%22%2F%3E%3Cpath%20d%3D%22M15%205l4%204%22%2F%3E%3Cpath%20d%3D%22M12%208l6%206%22%2F%3E%3Cpath%20d%3D%22M5%2015l5%205%22%2F%3E%3Cpath%20d%3D%22M2%2022l3-3%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(142,202,230,.14); }
+      .fimg-img-family{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M12%2020.5s-8-5.3-8-10.5a4.5%204.5%200%200%201%208-3%204.5%204.5%200%200%201%208%203c0%205.2-8%2010.5-8%2010.5z%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M12%2020.5s-8-5.3-8-10.5a4.5%204.5%200%200%201%208-3%204.5%204.5%200%200%201%208%203c0%205.2-8%2010.5-8%2010.5z%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(74,222,128,.14); }
+      .fimg-img-chronic{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M2%2012h4l3-7%204%2014%203-7h6%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M2%2012h4l3-7%204%2014%203-7h6%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(157,180,200,.14); }
+      .fimg-img-firstaid{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%208v8M8%2012h8%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%208v8M8%2012h8%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(126,240,201,.14); }
+      .fimg-img-general{ --glyph-d:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.55%27%3E%3Cpath%20d%3D%22M2%204h6a4%204%200%200%201%204%204v12a3%203%200%200%200-3-3H2z%22%2F%3E%3Cpath%20d%3D%22M22%204h-6a4%204%200%200%200-4%204v12a3%203%200%200%201%203-3h7z%22%2F%3E%3C%2Fsvg%3E"); --glyph-l:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2772%27%20height%3D%2772%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%231d2b22%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.45%27%3E%3Cpath%20d%3D%22M2%204h6a4%204%200%200%201%204%204v12a3%203%200%200%200-3-3H2z%22%2F%3E%3Cpath%20d%3D%22M22%204h-6a4%204%200%200%200-4%204v12a3%203%200%200%201%203-3h7z%22%2F%3E%3C%2Fsvg%3E"); --cover-tint:rgba(184,184,176,.14); }
+      .art-card-img .fimg, .related-card .fimg{
+        background-image:var(--glyph-d); background-size:72px 72px; background-position:center;
+        background-repeat:no-repeat; background-color:var(--cover-tint, rgba(47,230,176,.12));
+        position:relative; transition:none;
+      }
+      html[data-theme="light"] .art-card-img .fimg, html[data-theme="light"] .related-card .fimg{
+        background-image:var(--glyph-l);
+      }
+      .art-card:hover .art-card-img img, .art-card:hover .art-card-img .fimg{ transform:none; }
+      .art-card{ transition:border-color .15s cubic-bezier(.22,1,.36,1); }
+      .art-card:hover{ border-color:var(--accent); }
+      .update-item:hover, .organ-links a:hover, .ask-hit:hover{ transform:none; }
+
+      /* light theme: the 2026-12-02 polish hardcoded pale-blue text that is
+         unreadable on white — re-tint it, and use the darker teal for the brand */
+      html[data-theme="light"] .art-card-meta,
+      html[data-theme="light"] .en-summary,
+      html[data-theme="light"] .vtitle span,
+      html[data-theme="light"] .vaudio-state,
+      html[data-theme="light"] .vscene p{ color:var(--muted); }
+      html[data-theme="light"] .book-author{ color:var(--muted-2); }
+      html[data-theme="light"] .hero h1 .brand{ color:var(--accent-ink); }
+      html[data-theme="light"] .read-tools{ background:none; }
+
+      /* ---- signature: verification seal (dashed sterile-pack edge) ---- */
+      .verify-seal{ display:inline-flex; align-items:center; gap:6px; }
+      .verify-seal i{
+        font-style:normal; display:inline-grid; place-items:center; width:20px; height:20px;
+        border:1.5px dashed var(--accent); border-radius:6px; color:var(--accent);
+        font-size:12px; font-weight:600; line-height:1;
+      }
+      .article-source .src-title::before{
+        content:"\2713"; display:inline-grid; place-items:center; width:20px; height:20px;
+        border:1.5px dashed var(--accent); border-radius:6px; color:var(--accent);
+        font-size:12px; font-weight:600; margin-inline-end:8px; vertical-align:-4px;
+      }
+      .updates-note{ display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+      /* ---- 9. Motion: one easing curve, no loops, no hover scale, press is a tiny scale ---- */
+      .btn{ transition:background-color .15s cubic-bezier(.22,1,.36,1), border-color .15s cubic-bezier(.22,1,.36,1), color .15s cubic-bezier(.22,1,.36,1), transform .15s cubic-bezier(.22,1,.36,1); }
+      .btn:active{ transform:scale(.98); }
+      .chip:active, .tool-btn:active, .organ-btn:active, .share-btn:active, .notify-bar-btn:active,
+      .article-source a:active, .vaudio-btn:active, .vplay-btn:active, .notify-close:active,
+      .quiz-close:active, footer .social-links a:active{ transform:scale(.98); }
+      .vscene{ transform:none; transition:opacity .45s cubic-bezier(.22,1,.36,1); }
+
+      @media (max-width: 760px){
+        .hero{ grid-template-columns:1fr; gap:32px; padding-top:40px; }
+        .hero-photo img{ aspect-ratio:4/3; }
+        .updates-grid{ grid-template-columns:1fr; }
+        .course-card.bundle{ flex-direction:column; align-items:stretch; gap:16px; }
+        .bundle-main{ min-width:0; }
+      }
+      @media (max-width: 560px){
+        .hero{ padding-top:32px; }
+        .art-card-img{ height:180px; }
+        section.block{ margin-top:56px; }
+      }
+
+
     
