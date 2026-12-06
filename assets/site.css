@@ -321,6 +321,17 @@
       .chip.is-active{ background:linear-gradient(120deg, var(--cyan-deep), #0d9488); color:#fff; border-color:transparent; }
       .chip:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
       .results-count{ color:var(--muted); font-size:.9rem; margin:12px 2px 0; font-weight:300; }
+      .kw-links{ display:flex; flex-wrap:wrap; gap:9px; }
+      .kw-chip{
+        display:inline-flex; align-items:center; padding:8px 16px; min-height:40px; border-radius:999px;
+        background:var(--panel); border:1px solid var(--line); color:var(--ink);
+        font-size:.93rem; font-weight:600; text-decoration:none;
+        transition:border-color .15s ease, background .15s ease;
+      }
+      .kw-chip:hover, .kw-chip:focus-visible{ border-color:var(--cyan); background:var(--panel-2); }
+      footer .foot-nav{ margin-top:18px; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:center; }
+      footer .foot-nav a{ color:var(--muted); text-decoration:none; font-size:.92rem; font-weight:600; }
+      footer .foot-nav a:hover, footer .foot-nav a:focus-visible{ color:var(--cyan); text-decoration:underline; }
       .no-results{
         border:1px dashed var(--line); border-radius:var(--radius); padding:26px 20px;
         text-align:center; color:var(--muted); margin:0;
