@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [فيروس نيباه يعود في جنوب الهند: 5 وفيات ونحو 700 شخص في الحجر الصحي](https://elinfection.vercel.app/articles/nipah-india-dec-2026.html)
 - [النظافة التنفسية وآداب السعال والعطس: خط دفاع بسيط يوقف عدوى الجهاز التنفسي](https://elinfection.vercel.app/articles/respiratory-etiquette.html)
 - [القتال في شرق الكونغو يهدد احتواء إيبولا — منظمة الصحة العالمية تحذر: الاحتواء قد يصبح شبه مستحيل](https://elinfection.vercel.app/articles/ebola-conflict-drc-dec-2026.html)
 - [أمريكا: CDC يصدر أول تحذير صحي من الحصبة منذ أكثر من عام — 6,943 إصابة في 2026، الأعلى منذ 1991](https://elinfection.vercel.app/articles/measles-cdc-alert-dec-2026.html)
