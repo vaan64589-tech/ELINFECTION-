@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [فيروس غرب النيل يسجل أوسع انتشار في أوروبا عام 2026: 2,070 إصابة بشرية و182 وفاة](https://elinfection.vercel.app/articles/west-nile-virus-europe-record-2026.html)
 - [إنفلونزا الطيور H5N1 ترتفع في أوروبا: 419 رصداً في 27 دولة — والخطر على العامة ما زال منخفضاً](https://elinfection.vercel.app/articles/avian-influenza-europe-dec-2026.html)
 - [فيروس نيباه يعود في جنوب الهند: 5 وفيات ونحو 700 شخص في الحجر الصحي](https://elinfection.vercel.app/articles/nipah-india-dec-2026.html)
 - [النظافة التنفسية وآداب السعال والعطس: خط دفاع بسيط يوقف عدوى الجهاز التنفسي](https://elinfection.vercel.app/articles/respiratory-etiquette.html)
