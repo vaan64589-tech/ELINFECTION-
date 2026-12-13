@@ -1,11 +1,11 @@
 # Elinfection
 
-> Elinfection is an Arabic health-education website about infection control, infectious diseases, first aid and public health, written by Ziad Salem, Training Manager at the Health Sciences Foundation for Healthcare (Giza, Egypt). Articles are for general awareness and are not a substitute for medical advice. New articles are published daily from WHO, CDC and ECDC updates.
+> Elinfection is an Arabic health-education website about infection control, infectious diseases, first aid and public health, written by زياد سالم (Ziad Salem), Training Manager at the Health Sciences Foundation for Healthcare (Giza, Egypt). Articles are for general awareness and are not a substitute for medical advice. New articles are published daily from WHO, CDC and ECDC updates.
 
 ## Main pages
 
 - [Elinfection — Home](https://elinfection.vercel.app/)
-- [About Ziad Salem](https://elinfection.vercel.app/#about)
+- [About زياد سالم (Ziad Salem) — author page](https://elinfection.vercel.app/ziad-salem.html)
 - [Sitemap](https://elinfection.vercel.app/sitemap.xml)
 
 ## Books (free PDF downloads by Ziad Salem)
