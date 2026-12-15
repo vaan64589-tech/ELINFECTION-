@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [الإنفلونزا وكوفيد-19 وRSV ترتفع في أوروبا: ECDC يدعو للتطعيم وتقوية مكافحة العدوى قبل تجمعات الأعياد](https://elinfection.vercel.app/articles/ecdc-respiratory-viruses-europe-dec-2026.html)
 - [شلل الأطفال في أفغانستان يتضاعف إلى 50 حالة في 2026 — ومنع النساء من حملة التطعيم يهدد الوصول إلى الأطفال](https://elinfection.vercel.app/articles/polio-afghanistan-women-vaccinators-dec-2026.html)
 - [الحمى الصفراء تنتقل إلى مناطق جديدة في الأمريكتين: 111 إصابة و48 وفاة في 2026 وPAHO تدعو لتقوية التطعيم](https://elinfection.vercel.app/articles/yellow-fever-americas-new-areas-dec-2026.html)
 - [فيروس غرب النيل يسجل أوسع انتشار في أوروبا عام 2026: 2,070 إصابة بشرية و182 وفاة](https://elinfection.vercel.app/articles/west-nile-virus-europe-record-2026.html)
