@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [جدري القرود (mpox) في أوروبا يتراجع في نوفمبر: 184 إصابة من السلالة الأولى — لكن الانتقال مستمر والتطعيم هو الأهم](https://elinfection.vercel.app/articles/mpox-europe-november-2026.html)
 - [مقاومة المضادات الحيوية في أوروبا: تراجع الاستخدام في الحيوانات 45% صاحبه انخفاض المقاومة، لكن الاستهلاك عاد للارتفاع](https://elinfection.vercel.app/articles/antimicrobial-resistance-europe-jiacra-dec-2026.html)
 - [الإنفلونزا وكوفيد-19 وRSV ترتفع في أوروبا: ECDC يدعو للتطعيم وتقوية مكافحة العدوى قبل تجمعات الأعياد](https://elinfection.vercel.app/articles/ecdc-respiratory-viruses-europe-dec-2026.html)
 - [شلل الأطفال في أفغانستان يتضاعف إلى 50 حالة في 2026 — ومنع النساء من حملة التطعيم يهدد الوصول إلى الأطفال](https://elinfection.vercel.app/articles/polio-afghanistan-women-vaccinators-dec-2026.html)
