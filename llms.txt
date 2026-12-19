@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [الحمى الصفراء في أفريقيا: 164 إصابة مؤكدة و43 وفاة في 10 دول خلال 2026 — وWHO تحذر من الانتشار عبر الحدود](https://elinfection.vercel.app/articles/yellow-fever-africa-who-dec-2026.html)
 - [فيروس شاموندا في أوروبا: أجسام مضادة لدى 5 متبرعين بالدم في ألمانيا — وECDC يؤكد أن الخطر على العامة منخفض](https://elinfection.vercel.app/articles/shamonda-virus-europe-blood-donors-dec-2026.html)
 - [جدري القرود (mpox) في أوروبا يتراجع في نوفمبر: 184 إصابة من السلالة الأولى — لكن الانتقال مستمر والتطعيم هو الأهم](https://elinfection.vercel.app/articles/mpox-europe-november-2026.html)
 - [مقاومة المضادات الحيوية في أوروبا: تراجع الاستخدام في الحيوانات 45% صاحبه انخفاض المقاومة، لكن الاستهلاك عاد للارتفاع](https://elinfection.vercel.app/articles/antimicrobial-resistance-europe-jiacra-dec-2026.html)
