@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [أول إصابة محلية بفيروس زيكا في تايوان: حالة في تايتشونغ بلا سفر والمصدر ما زال قيد التحقيق](https://elinfection.vercel.app/articles/zika-taiwan-first-local-case-dec-2026.html)
 - [متلازمة الشرق الأوسط التنفسية تعود إلى الصين: 3 إصابات ووفاة في أورومتشي — والمصدر ما زال مجهولاً](https://elinfection.vercel.app/articles/mers-china-urumqi-dec-2026.html)
 - [السالمونيلا والمحار النيئ: CDC يغلق تحقيق تفشٍّ أصاب 39 شخصاً — والطبخ هو خط الدفاع الأول](https://elinfection.vercel.app/articles/salmonella-raw-oysters-cdc-dec-2026.html)
 - [الحمى الصفراء في أفريقيا: 164 إصابة مؤكدة و43 وفاة في 10 دول خلال 2026 — وWHO تحذر من الانتشار عبر الحدود](https://elinfection.vercel.app/articles/yellow-fever-africa-who-dec-2026.html)
