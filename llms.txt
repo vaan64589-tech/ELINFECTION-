@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [حمى لاسا في نيجيريا تتجاوز أرقام 2025: 1,266 إصابة مؤكدة و283 وفاة — والتأخر في العلاج يرفع الإماتة](https://elinfection.vercel.app/articles/lassa-fever-nigeria-2026.html)
 - [أول إصابة محلية بفيروس زيكا في تايوان: حالة في تايتشونغ بلا سفر والمصدر ما زال قيد التحقيق](https://elinfection.vercel.app/articles/zika-taiwan-first-local-case-dec-2026.html)
 - [متلازمة الشرق الأوسط التنفسية تعود إلى الصين: 3 إصابات ووفاة في أورومتشي — والمصدر ما زال مجهولاً](https://elinfection.vercel.app/articles/mers-china-urumqi-dec-2026.html)
 - [السالمونيلا والمحار النيئ: CDC يغلق تحقيق تفشٍّ أصاب 39 شخصاً — والطبخ هو خط الدفاع الأول](https://elinfection.vercel.app/articles/salmonella-raw-oysters-cdc-dec-2026.html)
