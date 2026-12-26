@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [الحصبة في بنغلاديش تقترب من 1,500 وفاة: 107 مؤكدة و1,388 بأعراض مشابهة — والتطعيم هو الحماية الأقوى](https://elinfection.vercel.app/articles/measles-bangladesh-1495-deaths-dec-2026.html)
 - [كينيا تُنهي تفشي إيبولا بونديبوجيو: 42 يوماً بلا إصابة جديدة — 9 إصابات ووفاتان ودروس في تتبع المخالطين](https://elinfection.vercel.app/articles/kenya-ebola-outbreak-over-dec-2026.html)
 - [منظمة الصحة العالمية تُبقي لقاح كوفيد-19 على LP.8.1: اللقاحات الحالية ما زالت تحمي من المرض الشديد رغم صعود متحور PJ.2.1](https://elinfection.vercel.app/articles/covid-vaccine-lp81-who-dec-2026.html)
 - [حمى لاسا في نيجيريا تتجاوز أرقام 2025: 1,266 إصابة مؤكدة و283 وفاة — والتأخر في العلاج يرفع الإماتة](https://elinfection.vercel.app/articles/lassa-fever-nigeria-2026.html)
