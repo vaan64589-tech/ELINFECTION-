@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [التهاب الكبد A في بولندا يتضاعف: 2,131 حالة في 2026 مقابل 1,086 في 2025 — ونظافة الأيدي والتطعيم هما الحماية](https://elinfection.vercel.app/articles/hepatitis-a-poland-2131-cases-dec-2026.html)
 - [الحصبة في بنغلاديش تقترب من 1,500 وفاة: 107 مؤكدة و1,388 بأعراض مشابهة — والتطعيم هو الحماية الأقوى](https://elinfection.vercel.app/articles/measles-bangladesh-1495-deaths-dec-2026.html)
 - [كينيا تُنهي تفشي إيبولا بونديبوجيو: 42 يوماً بلا إصابة جديدة — 9 إصابات ووفاتان ودروس في تتبع المخالطين](https://elinfection.vercel.app/articles/kenya-ebola-outbreak-over-dec-2026.html)
 - [منظمة الصحة العالمية تُبقي لقاح كوفيد-19 على LP.8.1: اللقاحات الحالية ما زالت تحمي من المرض الشديد رغم صعود متحور PJ.2.1](https://elinfection.vercel.app/articles/covid-vaccine-lp81-who-dec-2026.html)
