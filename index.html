@@ -5464,7 +5464,7 @@
       }
 
       /* ============ مشاهد WebGL ============ */
-      if (!window.THREE){ selectOrgan("lungs"); return; }
+      /* THREE lazy-loads; initHero/initBody queue themselves until it arrives */
 
       function makeSpriteTexture(){
         var c = document.createElement("canvas");
