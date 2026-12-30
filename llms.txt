@@ -75,6 +75,7 @@
 
 ## Articles — latest
 
+- [فيروس بورنا في بافاريا: 7 وفيات بالتهاب الدماغ في 2026، الأعلى منذ 2020 — وعدوى نادرة لكنها قاتلة غالباً](https://elinfection.vercel.app/articles/borna-virus-bavaria-seven-deaths-dec-2026.html)
 - [التراخوما تتراجع عالمياً: WHO تؤكد القضاء عليها كمشكلة صحة عامة في 35 دولة بينها مصر — و92 مليوناً ما زالوا معرّضين](https://elinfection.vercel.app/articles/trachoma-elimination-35-countries-who-dec-2026.html)
 - [النينيو الأقوى منذ 1950 يضرب شرق المتوسط: الدفتيريا ترتفع 53% في الصومال والكوليرا ما زالت مرتفعة — تحذير WHO](https://elinfection.vercel.app/articles/el-nino-eastern-mediterranean-who-dec-2026.html)
 - [التهاب الكبد A في بولندا يتضاعف: 2,131 حالة في 2026 مقابل 1,086 في 2025 — ونظافة الأيدي والتطعيم هما الحماية](https://elinfection.vercel.app/articles/hepatitis-a-poland-2131-cases-dec-2026.html)
