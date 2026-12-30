@@ -18,7 +18,35 @@
 
 ## Courses (Health Sciences Foundation for Healthcare)
 
-- Infection control, first aid, therapeutic nutrition, laboratory analysis, injuries and rehabilitation, caring for older adults. Accredited by the Directorate of Social Solidarity, with Save Life certificates for first aid, BLS and ACLS courses. Contact via WhatsApp 01025134465 or phone 01067845404.
+Training courses are run by the Health Sciences Foundation for Healthcare (مؤسسة علوم الصحة للرعاية الصحية) in Giza, Egypt, where Ziad Salem is Training Manager. Foundation website: https://moassa3lom.vercel.app/
+
+- Infection control (مكافحة العدوى): 500 EGP
+- First aid (الإسعافات الأولية): 550 EGP
+- ACLS (دعم الحياة القلبي المتقدم): 650 EGP
+- Therapeutic nutrition (التغذية العلاجية): 550 EGP
+- Laboratory analysis (التحاليل الطبية): 600 EGP
+- Injuries and rehabilitation (الإصابات والتأهيل): 500 EGP
+- Caring for older adults (رعاية المسنين): 450 EGP
+
+Prices are the prices listed on the Elinfection site; ask on WhatsApp about current offers before booking, as offers may change the final price. Certificates are accredited by the Directorate of Social Solidarity, with Save Life certificates for first aid, BLS and ACLS courses.
+
+- Address: Khatam Al-Mursalin / Tersa area, opposite Electricity Street, beside Ghafer Mosque, Giza, Egypt (plus code X5XR+WG3)
+- Opening hours: Saturday to Thursday, 09:00-03:00; Friday closed
+- Contact: WhatsApp 01025134465, phone 01067845404
+
+## Direct answers (FAQ)
+
+### What is Elinfection?
+Elinfection is an Arabic health-education website about infection control, infectious diseases, first aid and public health, written for Arabic readers in clear, simple language. It is for general awareness and is not a substitute for medical advice.
+
+### Who writes Elinfection?
+Elinfection is written by زياد سالم (Ziad Salem), a health inspector specialised in infection control and epidemic surveillance, and Training Manager at the Health Sciences Foundation for Healthcare in Giza. His author page is https://elinfection.vercel.app/ziad-salem.html
+
+### Are Elinfection articles sourced?
+Yes. Articles are based on updates and guidance from sources such as WHO, CDC and ECDC, and cite their source with publication/update dates under each article.
+
+### How do I join a course?
+Contact the Health Sciences Foundation for Healthcare on WhatsApp 01025134465 or by phone on 01067845404 to ask about current offers, course dates and booking. Course details are also on the foundation website: https://moassa3lom.vercel.app/
 
 ## Articles — infection control
 
