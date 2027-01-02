@@ -103,6 +103,7 @@ Contact the Health Sciences Foundation for Healthcare on WhatsApp 01025134465 or
 
 ## Articles — latest
 
+- [ذروة الإنفلونزا الشتوية تضغط على مستشفيات هونج كونج: إشغال الأسِرّة فوق 100% و34 حالة شديدة بين الأطفال — والتطعيم هو الحماية](https://elinfection.vercel.app/articles/hong-kong-winter-flu-peak-jan-2027.html)
 - [المرض الغازي بالمكورات الرئوية في أوروبا: 27,439 إصابة مؤكدة في 2024 — وكبار السن والرضّع الأكثر عرضة، والتطعيم هو الحماية](https://elinfection.vercel.app/articles/invasive-pneumococcal-disease-europe-27439-cases-jan-2027.html)
 - [الكوليرا في نامبولا بموزمبيق: 766 إصابة و9 وفيات — والماء الآمن والعلاج المبكر ينقذان الأرواح](https://elinfection.vercel.app/articles/cholera-nampula-mozambique-766-cases-dec-2026.html)
 - [فيروس بورنا في بافاريا: 7 وفيات بالتهاب الدماغ في 2026، الأعلى منذ 2020 — وعدوى نادرة لكنها قاتلة غالباً](https://elinfection.vercel.app/articles/borna-virus-bavaria-seven-deaths-dec-2026.html)
